@@ -1,0 +1,26 @@
+/* Provisional shell tokens. Replace with verified Figma values when available. */
+:root {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --color-background: #ffffff;
+  --color-surface: #fbfaf8;
+  --color-surface-muted: #f5f4f1;
+  --color-text: #292824;
+  --color-text-secondary: #77756f;
+  --color-text-muted: #a09c94;
+  --color-border: #eeece7;
+  --color-accent: #e96832;
+  --color-accent-soft: #fff0e7;
+  --color-accent-text: #cb5425;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+}

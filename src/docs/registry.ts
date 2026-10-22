@@ -1,0 +1,52 @@
+import colors from './content/foundations/colors/document';
+import typography from './content/foundations/typography/document';
+import spacing from './content/foundations/spacing/document';
+import button from './content/components/button/document';
+import iconButton from './content/components/icon-button/document';
+import textField from './content/components/text-field/document';
+import textarea from './content/components/textarea/document';
+import checkbox from './content/components/checkbox/document';
+import radio from './content/components/radio/document';
+import switchDoc from './content/components/switch/document';
+import badge from './content/components/badge/document';
+import tabs from './content/components/tabs/document';
+import select from './content/components/select/document';
+import dialog from './content/components/dialog/document';
+import toast from './content/components/toast/document';
+import tooltip from './content/components/tooltip/document';
+import stepper from './content/components/stepper/document';
+import type { DocGroup, DocPage } from './types';
+
+// Register a document once. This order drives navigation, search, and previous/next links.
+const documents: DocPage[] = [
+  colors, typography, spacing,
+  button, iconButton, textField, textarea, checkbox, radio, switchDoc,
+  badge, tabs, select, dialog, toast, tooltip, stepper,
+];
+
+const categories: Omit<DocGroup, 'pages'>[] = [
+  { id: 'foundations', title: '파운데이션', eyebrow: 'FOUNDATIONS' },
+  { id: 'components', title: '컴포넌트', eyebrow: 'COMPONENTS' },
+];
+
+export const groups: DocGroup[] = categories.map((group) => ({
+  ...group, pages: documents.filter((page) => page.category === group.id),
+}));
+
+export const pages = groups.flatMap((group) => group.pages);
+
+export function getPage(slug: string) {
+  return pages.find((page) => page.slug === slug);
+}
+
+export function getGroup(page: DocPage) {
+  return groups.find((group) => group.id === page.category)!;
+}
+
+export function searchGroups(query: string): DocGroup[] {
+  const term = query.toLowerCase().trim();
+  return groups.map((group) => ({
+    ...group,
+    pages: group.pages.filter((page) => `${page.title} ${page.keywords.join(' ')}`.toLowerCase().includes(term)),
+  }));
+}
