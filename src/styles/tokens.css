@@ -1,3 +1,60 @@
+@font-face {
+  font-family: 'Pretendard Variable';
+  src: url('/fonts/PretendardVariable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/Nunito-Variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* Typography: Figma 296:43246, revised 2026-10-22.
+   rem sizes follow the user's root size; unitless leading scales with the text. */
+:root {
+  --font-family-ui: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --font-family-brand: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-black: 900;
+  --letter-spacing-ui: 0em;
+
+  --font-size-t1: 1.875rem;
+  --font-size-t2: 1.625rem;
+  --font-size-t3: 1.375rem;
+  --font-size-t4: 1.25rem;
+  --font-size-t5: 1.0625rem;
+  --font-size-t6: 0.9375rem;
+  --font-size-t7: 0.8125rem;
+  --font-size-brand: 1.375rem;
+
+  --line-height-t1: calc(40 / 30);
+  --line-height-t2: calc(35 / 26);
+  --line-height-t3: calc(31 / 22);
+  --line-height-t4: calc(29 / 20);
+  --line-height-t5: 1.5;
+  --line-height-t6: 1.5;
+  --line-height-t7: 1.5;
+  --line-height-brand: calc(30 / 22);
+
+  --typography-t1: var(--font-weight-bold) var(--font-size-t1)/var(--line-height-t1) var(--font-family-ui);
+  --typography-t2: var(--font-weight-bold) var(--font-size-t2)/var(--line-height-t2) var(--font-family-ui);
+  --typography-t3: var(--font-weight-bold) var(--font-size-t3)/var(--line-height-t3) var(--font-family-ui);
+  --typography-t4: var(--font-weight-bold) var(--font-size-t4)/var(--line-height-t4) var(--font-family-ui);
+  --typography-t5: var(--font-weight-regular) var(--font-size-t5)/var(--line-height-t5) var(--font-family-ui);
+  --typography-t6: var(--font-weight-regular) var(--font-size-t6)/var(--line-height-t6) var(--font-family-ui);
+  --typography-t7: var(--font-weight-regular) var(--font-size-t7)/var(--line-height-t7) var(--font-family-ui);
+  --typography-t5-medium: var(--font-weight-medium) var(--font-size-t5)/var(--line-height-t5) var(--font-family-ui);
+  --typography-t6-medium: var(--font-weight-medium) var(--font-size-t6)/var(--line-height-t6) var(--font-family-ui);
+  --typography-brand: var(--font-weight-black) var(--font-size-brand)/var(--line-height-brand) var(--font-family-brand);
+}
+
 /* Logo Gold palette and role tokens. Brand/status values: Figma 296:43187.
    Existing neutral, informative and positive values are retained. */
 :root {
@@ -44,7 +101,7 @@
 
 /* Provisional documentation shell tokens, independent of the product palette. */
 :root {
-  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  font-family: var(--font-family-ui);
   color: var(--color-text);
   background: var(--color-background);
   font-synthesis: none;

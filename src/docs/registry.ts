@@ -1,6 +1,5 @@
 import colors from './content/foundations/colors/document';
 import typography from './content/foundations/typography/document';
-import spacing from './content/foundations/spacing/document';
 import button from './content/components/button/document';
 import iconButton from './content/components/icon-button/document';
 import textField from './content/components/text-field/document';
@@ -19,7 +18,7 @@ import type { DocGroup, DocPage } from './types';
 
 // Register a document once. This order drives navigation, search, and previous/next links.
 const documents: DocPage[] = [
-  colors, typography, spacing,
+  colors, typography,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
   badge, tabs, select, dialog, toast, tooltip, stepper,
 ];

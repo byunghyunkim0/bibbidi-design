@@ -27,8 +27,9 @@ src/
 │   ├── content/
 │   │   ├── foundations/
 │   │   │   ├── colors/document.ts
-│   │   │   ├── typography/document.ts
-│   │   │   └── spacing/document.ts
+│   │   │   └── typography/          # 글꼴과 간격·여백 가이드
+│   │   │       ├── document.ts
+│   │   │       └── Spacing.tsx
 │   │   └── components/
 │   │       └── button/
 │   │           ├── document.ts     # 이 문서의 제목, 검색어, 섹션 등록
