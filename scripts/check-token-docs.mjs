@@ -35,7 +35,7 @@ async function check(cssSource, verify) {
 
 await check(css, ({ typography, colors, render }) => {
   assert.equal(typography.allTypeStyles.length, 9);
-  assert.equal(colors.currentColorTokens.length, 36);
+  assert.equal(colors.currentColorTokens.length, 37);
   for (const style of typography.allTypeStyles) {
     assert(style.size > 0 && style.lineHeight >= style.size);
     assert(render('typography', 'api').includes(style.token));
@@ -53,7 +53,8 @@ const changedCss = css
   .replace(/(--font-family-brand:)\s*[^;]+/, "$1 'Test Brand', sans-serif")
   .replace(/(--font-weight-black:)\s*[^;]+/, '$1 800')
   .replace(/(--letter-spacing-ui:)\s*[^;]+/, '$1 0.01em')
-  .replace(/(--color-palette-gold:)\s*[^;]+/, '$1 #abcdef');
+  .replace(/(--color-palette-gold:)\s*[^;]+/, '$1 #abcdef')
+  .replace(/(--color-palette-ink:)\s*[^;]+/, '$1 #123456');
 
 await check(changedCss, ({ typography, colors, render }) => {
   for (const style of [typography.typeStyles[4], typography.mediumStyles[0]]) {
@@ -69,6 +70,7 @@ await check(changedCss, ({ typography, colors, render }) => {
   assert.equal(colors.basicColors.find(item => item.name === 'Gold').hex, '#ABCDEF');
   assert.equal(colors.brandColors[0].hex, '#ABCDEF');
   assert.equal(colors.currentColorTokens.find(item => item.name === 'stroke-brand-solid').hex, '#ABCDEF');
+  assert.equal(colors.currentColorTokens.find(item => item.name === 'stroke-selected').hex, '#123456');
   const overview = render('typography', 'overview');
   const api = render('typography', 'api');
   for (const html of [overview, api]) {

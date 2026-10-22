@@ -95,6 +95,7 @@ export const semanticColorGroups = [
       roleColor('stroke-brand-solid', '브랜드 테두리'),
       roleColor('stroke-brand-weak', '약한 브랜드 테두리'),
       roleColor('stroke-neutral-contrast', '강한 경계선'),
+      roleColor('stroke-selected', '선택된 항목의 테두리'),
       roleColor('stroke-critical-solid', '오류 테두리'),
       roleColor('stroke-focus-ring', '키보드 포커스 표시'),
     ],

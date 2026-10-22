@@ -12,6 +12,7 @@ import tabs from './content/components/tabs/document';
 import scrollFog from './content/components/scroll-fog/document';
 import gridList from './content/components/grid-list/document';
 import select from './content/components/select/document';
+import selectBox from './content/components/select-box/document';
 import datePicker from './content/components/date-picker/document';
 import dialog from './content/components/dialog/document';
 import toast from './content/components/toast/document';
@@ -23,7 +24,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
-  badge, tabs, scrollFog, gridList, select, datePicker, dialog, toast, tooltip, stepper,
+  badge, tabs, scrollFog, gridList, select, selectBox, datePicker, dialog, toast, tooltip, stepper,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [

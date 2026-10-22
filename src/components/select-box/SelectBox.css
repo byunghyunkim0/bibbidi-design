@@ -1,0 +1,39 @@
+.bibbidi-select-box-group { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 12px; min-width: 0; }
+.bibbidi-select-box-group[data-columns='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bibbidi-select-box-group[data-columns='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bibbidi-select-box {
+  position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0;
+  border: 1px solid var(--color-stroke-neutral-weak); border-radius: 12px; background: transparent;
+  color: var(--color-fg-neutral); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease;
+}
+.bibbidi-select-box::after { content: ''; position: absolute; inset: -1px; border: 2px solid var(--color-stroke-selected); border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity 100ms ease; }
+.bibbidi-select-box[data-selected]:not([data-disabled]) { background: var(--color-bg-brand-weak); }
+.bibbidi-select-box[data-selected]::after { opacity: 1; }
+.bibbidi-select-box-input { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; opacity: 0; clip-path: inset(50%); overflow: hidden; }
+.bibbidi-select-box:has(.bibbidi-select-box-input:focus-visible) { outline: 2px solid var(--color-stroke-focus-ring); outline-offset: 3px; }
+.bibbidi-select-box-content { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; padding: 16px 16px 16px 20px; transition: transform 150ms ease; }
+.bibbidi-select-box-body { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; padding-inline-end: 4px; }
+.bibbidi-select-box-label { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font: var(--typography-t6-medium); letter-spacing: var(--letter-spacing-ui); overflow-wrap: anywhere; }
+.bibbidi-select-box-description { color: var(--color-fg-neutral-muted); font: var(--typography-t7); overflow-wrap: anywhere; }
+.bibbidi-select-box-prefix { display: flex; flex-shrink: 0; align-items: center; justify-content: center; }
+.bibbidi-select-box-prefix > svg { width: 22px; height: 22px; }
+.bibbidi-select-box-control { display: grid; flex: 0 0 20px; place-items: center; box-sizing: border-box; width: 20px; height: 20px; color: var(--color-fg-placeholder); }
+.bibbidi-select-box[data-selected] .bibbidi-select-box-control { color: var(--color-fg-neutral); }
+.bibbidi-select-box-control[data-type='single'] { border: 1.5px solid var(--color-stroke-neutral); border-radius: 50%; }
+.bibbidi-select-box-control[data-type='single']::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0; }
+.bibbidi-select-box[data-selected] .bibbidi-select-box-control[data-type='single'] { border-color: currentColor; }
+.bibbidi-select-box[data-selected] .bibbidi-select-box-control[data-type='single']::after { opacity: 1; }
+.bibbidi-select-box[data-layout='vertical'] .bibbidi-select-box-content { flex-wrap: wrap; align-content: start; align-items: start; gap: 10px; padding: 20px 16px; }
+.bibbidi-select-box[data-layout='vertical'] .bibbidi-select-box-prefix { order: 0; margin-inline-end: auto; }
+.bibbidi-select-box[data-layout='vertical'] .bibbidi-select-box-control { order: 1; margin-inline-start: auto; }
+.bibbidi-select-box[data-layout='vertical'] .bibbidi-select-box-body { order: 2; flex-basis: 100%; }
+.bibbidi-select-box-footer { display: block; padding: 0 20px 20px; color: var(--color-fg-neutral-muted); font: var(--typography-t7); overflow-wrap: anywhere; animation: bibbidi-select-box-reveal 200ms ease; }
+.bibbidi-select-box[data-disabled] { cursor: not-allowed; }
+.bibbidi-select-box[data-disabled] .bibbidi-select-box-content, .bibbidi-select-box[data-disabled] .bibbidi-select-box-footer { opacity: .4; }
+.bibbidi-select-box[data-disabled]::after { border-color: var(--color-stroke-neutral-weak); }
+.bibbidi-select-box:not([data-disabled]):active { background: color-mix(in srgb, var(--color-fg-neutral) 5%, transparent); }
+.bibbidi-select-box[data-selected]:not([data-disabled]):active { background: color-mix(in srgb, var(--color-fg-neutral) 5%, var(--color-bg-brand-weak)); }
+.bibbidi-select-box:not([data-disabled]):active .bibbidi-select-box-content { transform: scale(.98); }
+@keyframes bibbidi-select-box-reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .bibbidi-select-box, .bibbidi-select-box::after, .bibbidi-select-box-content { transition: none; } .bibbidi-select-box-footer { animation: none; } .bibbidi-select-box:not([data-disabled]):active .bibbidi-select-box-content { transform: none; } }

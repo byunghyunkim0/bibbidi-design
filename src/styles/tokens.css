@@ -95,6 +95,7 @@
   --color-stroke-brand-solid: var(--color-palette-gold);
   --color-stroke-brand-weak: var(--color-palette-gold-weak);
   --color-stroke-neutral-contrast: #1a1c20;
+  --color-stroke-selected: var(--color-palette-ink);
   --color-stroke-critical-solid: var(--color-palette-red);
   --color-stroke-focus-ring: #5e98fe;
 }
