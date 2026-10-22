@@ -1,0 +1,45 @@
+.badge-doc { color: var(--color-fg-neutral); }
+.badge-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.badge-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.badge-doc-playground { display: flex; align-items: center; justify-content: center; min-width: 0; width: 100%; min-height: 280px; padding: 32px; }
+.badge-doc-controls { display: flex; flex-wrap: wrap; gap: 16px; padding: 18px 0; }
+.badge-doc-controls > label { display: grid; gap: 6px; min-width: 0; flex: 1 1 110px; color: var(--color-text-secondary); font-size: 11px; }
+.badge-doc-controls select, .badge-doc-controls input { box-sizing: border-box; min-width: 0; width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; color: var(--color-fg-neutral); background: var(--color-bg-layer-default); }
+.badge-doc-controls :is(select, input):focus-visible, .badge-doc-table-wrap:focus-visible { outline: 2px solid var(--color-stroke-focus-ring); outline-offset: 3px; }
+.badge-doc-code { margin: 0; padding: 20px; overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 12px; line-height: 1.8; }
+.badge-doc-variants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.badge-doc-card { padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.badge-doc-card h3 { margin: 0 0 18px; font-size: 13px; font-weight: 500; }
+.badge-doc-color-grid { display: grid; gap: 12px; }
+.badge-doc-color-sample { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; min-height: 46px; }
+.badge-doc-color-meta { display: grid; gap: 4px; color: var(--color-text-secondary); font-size: 11px; text-align: right; }
+.badge-doc-color-sample small { font-size: 10px; }
+.badge-doc-size-row { display: flex; flex-wrap: wrap; align-items: end; gap: 28px; padding: 28px 24px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.badge-doc-size-row > div { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.badge-doc-size-row code { color: var(--color-text-secondary); font-size: 11px; }
+.badge-doc-note, .badge-doc-source { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; overflow-wrap: anywhere; }
+.badge-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.badge-doc-example-list { display: grid; margin-bottom: 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.badge-doc-example-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px; }
+.badge-doc-example-row + .badge-doc-example-row { border-top: 1px solid var(--color-border); }
+.badge-doc-example-row > div { min-width: 0; }
+.badge-doc-example-row strong { font: var(--typography-t6-medium); }
+.badge-doc-example-row p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.badge-doc-guidelines { display: grid; gap: 22px; list-style: none; margin: 0; padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.badge-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.badge-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.badge-doc-subtitle { margin: 30px 0 12px; font-size: 14px; font-weight: 500; }
+.badge-doc-table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.badge-doc-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; line-height: 1.8; }
+.badge-doc-table th, .badge-doc-table td { padding: 14px 16px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+.badge-doc-table th { font-weight: 500; }
+.badge-doc-table thead { background: var(--color-surface); }
+.badge-doc-table td { color: var(--color-text-secondary); }
+.badge-doc-table tr:last-child > * { border-bottom: 0; }
+.badge-doc-table td code { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .badge-doc-variants { grid-template-columns: minmax(0, 1fr); }
+  .badge-doc-playground { padding: 24px; }
+  .badge-doc-example-row { padding: 16px; }
+  .badge-doc-size-row { gap: 20px; padding: 24px 18px; }
+}
