@@ -13,6 +13,7 @@ import segmentedControl from './content/components/segmented-control/document';
 import scrollFog from './content/components/scroll-fog/document';
 import gridList from './content/components/grid-list/document';
 import select from './content/components/select/document';
+import menu from './content/components/menu/document';
 import selectBox from './content/components/select-box/document';
 import datePicker from './content/components/date-picker/document';
 import bottomSheet from './content/components/bottom-sheet/document';
@@ -26,7 +27,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
-  badge, tabs, segmentedControl, scrollFog, gridList, select, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper,
+  badge, tabs, segmentedControl, scrollFog, gridList, select, menu, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [
