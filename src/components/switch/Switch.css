@@ -1,0 +1,70 @@
+.bibbidi-switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 44px;
+  vertical-align: middle;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.bibbidi-switch-input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.bibbidi-switch-track {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--color-stroke-neutral);
+  pointer-events: none;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+.bibbidi-switch-track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  inset-inline-start: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--color-palette-white);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--color-palette-ink) 18%, transparent);
+  transition: transform 180ms ease, width 120ms ease;
+}
+.bibbidi-switch-input:checked + .bibbidi-switch-track { background: var(--color-bg-brand-solid); }
+.bibbidi-switch-input:checked + .bibbidi-switch-track::before { transform: translateX(20px); }
+.bibbidi-switch:dir(rtl) .bibbidi-switch-input:checked + .bibbidi-switch-track::before { transform: translateX(-20px); }
+.bibbidi-switch-input:focus-visible + .bibbidi-switch-track { outline: 2px solid var(--color-stroke-focus-ring); outline-offset: 4px; }
+.bibbidi-switch-input:disabled { cursor: not-allowed; }
+.bibbidi-switch-input:disabled + .bibbidi-switch-track { opacity: .4; }
+.bibbidi-switch[data-touch-effect] .bibbidi-switch-input:not(:disabled):active + .bibbidi-switch-track::before { width: 28px; }
+.bibbidi-switch[data-touch-effect] .bibbidi-switch-input:checked:not(:disabled):active + .bibbidi-switch-track { background: var(--color-bg-brand-solid-pressed); }
+.bibbidi-switch[data-touch-effect] .bibbidi-switch-input:checked:not(:disabled):active + .bibbidi-switch-track::before { transform: translateX(16px); }
+.bibbidi-switch:dir(rtl)[data-touch-effect] .bibbidi-switch-input:checked:not(:disabled):active + .bibbidi-switch-track::before { transform: translateX(-16px); }
+@media (prefers-reduced-motion: reduce) {
+  .bibbidi-switch-track, .bibbidi-switch-track::before { transition: none; }
+  .bibbidi-switch[data-touch-effect] .bibbidi-switch-input:not(:disabled):active + .bibbidi-switch-track::before { width: 24px; }
+  .bibbidi-switch[data-touch-effect] .bibbidi-switch-input:checked:not(:disabled):active + .bibbidi-switch-track::before { transform: translateX(20px); }
+  .bibbidi-switch:dir(rtl)[data-touch-effect] .bibbidi-switch-input:checked:not(:disabled):active + .bibbidi-switch-track::before { transform: translateX(-20px); }
+}
+@media (forced-colors: active) {
+  .bibbidi-switch-track { background: Canvas; outline: 1px solid ButtonText; forced-color-adjust: none; }
+  .bibbidi-switch-track::before { background: ButtonText; box-shadow: none; }
+  .bibbidi-switch-input:checked + .bibbidi-switch-track { background: Highlight; }
+  .bibbidi-switch-input:checked + .bibbidi-switch-track::before { background: HighlightText; }
+  .bibbidi-switch-input:focus-visible + .bibbidi-switch-track { outline-color: Highlight; }
+  .bibbidi-switch-input:disabled + .bibbidi-switch-track { outline-color: GrayText; }
+}

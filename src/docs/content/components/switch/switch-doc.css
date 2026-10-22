@@ -1,0 +1,39 @@
+.switch-doc { min-width: 0; color: var(--color-fg-neutral); }
+.switch-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.switch-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.switch-doc-playground { display: grid; gap: 20px; width: 100%; max-width: 480px; min-width: 0; padding: 48px 24px; }
+.switch-doc-setting, .switch-doc-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.switch-doc-setting-copy { min-width: 0; }
+.switch-doc-setting-title { font: var(--typography-t5-medium); cursor: pointer; }
+.switch-doc-setting-copy p { margin: 6px 0 0; color: var(--color-fg-neutral-muted); font: var(--typography-t7); word-break: keep-all; overflow-wrap: anywhere; }
+.switch-doc-selection { display: flex; justify-content: space-between; gap: 12px; margin: 0; color: var(--color-text-secondary); font-size: 12px; }
+.switch-doc-selection strong { font-weight: var(--font-weight-medium); color: var(--color-fg-neutral); }
+.switch-doc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 18px 0; }
+.switch-doc-controls label { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 12px; cursor: pointer; }
+.switch-doc-controls input { accent-color: var(--color-palette-ink); }
+.switch-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 12px; line-height: 1.8; }
+.switch-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.switch-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.switch-doc-row { min-width: 0; padding: 14px 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); font: var(--typography-t6); }
+.switch-doc-row > span:first-child { overflow-wrap: anywhere; }
+.switch-doc-form { display: grid; justify-items: start; gap: 12px; }
+.switch-doc-form > .switch-doc-row { width: 100%; }
+.switch-doc-state-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.switch-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.switch-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.switch-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.switch-doc-source, .switch-doc-note { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.switch-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.switch-doc-api-title { margin-top: 28px; }
+.switch-doc-table-wrap { overflow-x: auto; }
+.switch-doc-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.switch-doc-table th, .switch-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.switch-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.switch-doc-table td { color: var(--color-text-secondary); }
+.switch-doc-table td:nth-child(2) { min-width: 160px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .switch-doc-playground { padding: 32px 12px; }
+  .switch-doc-state-grid { grid-template-columns: minmax(0, 1fr); }
+  .switch-doc-row { padding: 12px 16px; }
+  .switch-doc-controls { gap: 16px; }
+}
