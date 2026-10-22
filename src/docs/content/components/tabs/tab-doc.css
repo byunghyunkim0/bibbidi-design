@@ -1,0 +1,32 @@
+.tab-doc { color: var(--color-fg-neutral); }
+.tab-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.tab-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.tab-doc-playground { width: 100%; min-width: 0; max-width: 560px; padding: 36px 24px; }
+.tab-doc-example { min-width: 0; width: 100%; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-layer-default); }
+.tab-doc-panel { min-height: 140px; padding: 28px 24px; }
+.tab-doc-panel strong { font: var(--typography-t6-medium); }
+.tab-doc-panel p { margin: 8px 0 0; font: var(--typography-t7); color: var(--color-fg-neutral-muted); word-break: keep-all; overflow-wrap: anywhere; }
+.tab-doc-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; padding: 18px 0; }
+.tab-doc-controls > label { display: grid; gap: 6px; font-size: 11px; color: var(--color-text-secondary); flex: 1 1 100px; }
+.tab-doc-controls select { min-width: 0; width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; color: var(--color-fg-neutral); background: var(--color-bg-layer-default); }
+.tab-doc-controls .tab-doc-check { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 35px; }
+.tab-doc-check input { accent-color: var(--color-palette-ink); }
+.tab-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 12px; line-height: 1.8; }
+.tab-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.tab-doc-label { margin: 0 0 12px; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); }
+.tab-doc-guidelines { display: grid; gap: 22px; list-style: none; margin: 0; padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.tab-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.tab-doc-guidelines p { margin: 6px 0 0; font-size: 12px; line-height: 1.85; color: var(--color-text-secondary); }
+.tab-doc-source, .tab-doc-note { margin: 18px 0 0; font-size: 11px; line-height: 1.85; color: var(--color-text-secondary); }
+.tab-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.tab-doc-table-wrap { overflow-x: auto; }
+.tab-doc-table { border-collapse: collapse; width: 100%; min-width: 620px; text-align: left; font-size: 12px; }
+.tab-doc-table th, .tab-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.tab-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.tab-doc-table td { color: var(--color-text-secondary); }
+.tab-doc-table td:nth-child(2) { min-width: 160px; }
+@media (max-width: 700px) {
+  .tab-doc-playground { padding: 24px 12px; }
+  .tab-doc-panel { padding: 24px 18px; }
+  .tab-doc-controls { gap: 12px; }
+}
