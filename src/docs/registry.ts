@@ -10,6 +10,7 @@ import switchDoc from './content/components/switch/document';
 import badge from './content/components/badge/document';
 import tabs from './content/components/tabs/document';
 import select from './content/components/select/document';
+import datePicker from './content/components/date-picker/document';
 import dialog from './content/components/dialog/document';
 import toast from './content/components/toast/document';
 import tooltip from './content/components/tooltip/document';
@@ -20,7 +21,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
-  badge, tabs, select, dialog, toast, tooltip, stepper,
+  badge, tabs, select, datePicker, dialog, toast, tooltip, stepper,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [
