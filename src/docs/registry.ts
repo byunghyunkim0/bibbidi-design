@@ -15,6 +15,7 @@ import gridList from './content/components/grid-list/document';
 import select from './content/components/select/document';
 import selectBox from './content/components/select-box/document';
 import datePicker from './content/components/date-picker/document';
+import bottomSheet from './content/components/bottom-sheet/document';
 import dialog from './content/components/dialog/document';
 import toast from './content/components/toast/document';
 import tooltip from './content/components/tooltip/document';
@@ -25,7 +26,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
-  badge, tabs, segmentedControl, scrollFog, gridList, select, selectBox, datePicker, dialog, toast, tooltip, stepper,
+  badge, tabs, segmentedControl, scrollFog, gridList, select, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [
