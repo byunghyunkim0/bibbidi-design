@@ -27,7 +27,7 @@
 .typography-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); }
 .typography-doc-table th, .typography-doc-table td { padding: 13px 12px; border-bottom: 1px solid var(--color-border); font-weight: 400; vertical-align: top; }
 .typography-doc-table thead th { font-size: 10px; font-weight: 500; white-space: nowrap; }
-.typography-doc-table tbody td { color: var(--color-text-secondary); }
+.typography-doc-table tbody td { color: var(--color-text-secondary); overflow-wrap: anywhere; }
 .typography-doc-table code { font-size: 11px; user-select: all; }
 .typography-doc-token-role { display: block; margin-top: 4px; font-size: 11px; }
 .typography-doc-footnote { margin: 14px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; overflow-wrap: anywhere; }

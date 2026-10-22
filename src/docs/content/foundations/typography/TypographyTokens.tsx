@@ -1,13 +1,14 @@
-import { allTypeStyles } from './typography-data';
+import { tokenValue } from '../../../lib/token-values';
+import { allTypeStyles, brandStyle } from './typography-data';
 
 const foundations = [
-  ['--font-family-ui', 'Pretendard Variable, Pretendard, 시스템 sans-serif', '제품 UI'],
-  ['--font-family-brand', 'Nunito, 시스템 sans-serif', '브랜드 워드마크'],
-  ['--font-weight-regular', '400', 'Regular'],
-  ['--font-weight-medium', '500', 'Medium'],
-  ['--font-weight-bold', '700', 'Bold'],
-  ['--font-weight-black', '900', 'Black · 브랜드'],
-  ['--letter-spacing-ui', '0em (0%)', '제품 UI 자간'],
+  ['--font-family-ui', '제품 UI'],
+  ['--font-family-brand', '브랜드 워드마크'],
+  ['--font-weight-regular', 'Regular'],
+  ['--font-weight-medium', 'Medium'],
+  ['--font-weight-bold', 'Bold'],
+  ['--font-weight-black', 'Black · 브랜드'],
+  ['--letter-spacing-ui', '제품 UI 자간'],
 ] as const;
 
 export function TypographyTokens() {
@@ -19,8 +20,8 @@ export function TypographyTokens() {
           <caption className="typography-doc-sr-only">타이포그래피 스타일별 CSS 변수와 규격</caption>
           <thead><tr><th scope="col">CSS 변수</th><th scope="col">글꼴 / 굵기</th><th scope="col">크기 / 행간 (px)</th></tr></thead>
           <tbody>
-            {allTypeStyles.map((style) => <tr key={style.token}><th scope="row"><code>{style.token}</code></th><td>Pretendard / {style.weight}</td><td>{style.size} / {style.lineHeight}</td></tr>)}
-            <tr><th scope="row"><code>--typography-brand</code></th><td>Nunito / 900</td><td>22 / 30</td></tr>
+            {allTypeStyles.map((style) => <tr key={style.token}><th scope="row"><code>{style.token}</code></th><td>{style.familyName} / {style.weight}</td><td>{style.size} / {style.lineHeight}</td></tr>)}
+            <tr><th scope="row"><code>{brandStyle.token}</code></th><td>{brandStyle.familyName} / {brandStyle.weight}</td><td>{brandStyle.size} / {brandStyle.lineHeight}</td></tr>
           </tbody>
         </table>
       </div>
@@ -31,7 +32,7 @@ export function TypographyTokens() {
           <table className="typography-doc-table">
             <caption className="typography-doc-sr-only">글꼴·굵기·자간 CSS 변수</caption>
             <thead><tr><th scope="col">CSS 변수</th><th scope="col">값 / 용도</th></tr></thead>
-            <tbody>{foundations.map(([token, value, role]) => <tr key={token}><th scope="row"><code>{token}</code></th><td>{value}<span className="typography-doc-token-role">{role}</span></td></tr>)}</tbody>
+            <tbody>{foundations.map(([token, role]) => <tr key={token}><th scope="row"><code>{token}</code></th><td>{tokenValue(token)}<span className="typography-doc-token-role">{role}</span></td></tr>)}</tbody>
           </table>
         </div>
       </div>
