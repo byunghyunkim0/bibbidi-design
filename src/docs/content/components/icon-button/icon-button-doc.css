@@ -1,0 +1,32 @@
+.icon-button-doc { min-width: 0; color: var(--color-fg-neutral); }
+.icon-button-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.icon-button-doc-intro { margin: 0 0 20px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; }
+.icon-button-doc-spaced { margin-top: 24px; }
+.icon-button-doc-playground { display: grid; justify-items: center; gap: 24px; width: 100%; padding: 48px 24px; }
+.icon-button-doc-playground [role='status'] { color: var(--color-text-secondary); font-size: 12px; }
+.icon-button-doc-target { display: inline-flex; padding: 12px; border: 1px dashed var(--color-border); border-radius: var(--radius-lg); }
+.icon-button-doc-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 20px 0; }
+.icon-button-doc-controls > label { display: grid; flex: 1 1 90px; gap: 6px; color: var(--color-text-secondary); font-size: 11px; }
+.icon-button-doc-controls select { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: inherit; }
+.icon-button-doc-controls .icon-button-doc-check { display: flex; flex: 0 0 auto; align-items: center; min-height: 35px; }
+.icon-button-doc-check input { accent-color: var(--color-fg-neutral); }
+.icon-button-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 12px; line-height: 1.8; }
+.icon-button-doc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.icon-button-doc-cards article { min-width: 0; padding: 20px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.icon-button-doc-cards h3 { margin: 0 0 16px; font-size: 14px; font-weight: 500; }
+.icon-button-doc-cards p { margin: 14px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.8; }
+.icon-button-doc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.icon-button-doc-sizes { display: flex; flex-wrap: wrap; align-items: start; gap: 28px; }
+.icon-button-doc-sizes > div { display: grid; justify-items: center; gap: 12px; font-size: 12px; }
+.icon-button-doc-sizes > div > span { color: var(--color-text-secondary); font-size: 11px; }
+.icon-button-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.icon-button-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.icon-button-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.icon-button-doc-note { display: block; margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.icon-button-doc-note a { text-decoration: underline; text-underline-offset: 3px; }
+.icon-button-doc-table-wrap { margin-top: 24px; overflow-x: auto; }
+.icon-button-doc-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.icon-button-doc-table th, .icon-button-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.icon-button-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.icon-button-doc-table td { color: var(--color-text-secondary); }
+@media (max-width: 700px) { .icon-button-doc-cards { grid-template-columns: minmax(0, 1fr); } .icon-button-doc-controls { gap: 12px; } }
