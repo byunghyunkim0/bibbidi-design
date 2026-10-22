@@ -1,4 +1,48 @@
-/* Provisional shell tokens. Replace with verified Figma values when available. */
+/* Logo Gold palette and role tokens. Brand/status values: Figma 296:43187.
+   Existing neutral, informative and positive values are retained. */
+:root {
+  --color-palette-gold: #f8d778;
+  --color-palette-gold-pressed: #ebc35a;
+  --color-palette-gold-weak: #fff6dc;
+  --color-palette-ink: #36383d;
+  --color-palette-white: #ffffff;
+  --color-palette-ivory: #f0f0e9;
+  --color-palette-green: #c2d869;
+  --color-palette-orange: #a0440e;
+  --color-palette-red: #c92a20;
+  --color-palette-blue: #217cf9;
+
+  --color-bg-layer-basement: #fcfaf4;
+  --color-bg-layer-default: var(--color-palette-white);
+  --color-bg-brand-solid: var(--color-palette-gold);
+  --color-bg-brand-solid-pressed: var(--color-palette-gold-pressed);
+  --color-bg-brand-weak: var(--color-palette-gold-weak);
+  --color-bg-critical-weak: #fdf0f0;
+  --color-bg-informative-weak: #eff6ff;
+  --color-bg-neutral-weak: var(--color-palette-ivory);
+  --color-bg-positive-badge: #eef4d6;
+  --color-bg-positive-subtle: #fbfcf7;
+  --color-bg-positive-weak: var(--color-palette-green);
+
+  --color-fg-neutral: var(--color-palette-ink);
+  --color-fg-neutral-muted: #555d6d;
+  --color-fg-placeholder: #b0b3ba;
+  --color-fg-informative: var(--color-palette-blue);
+  --color-fg-on-brand: var(--color-palette-ink);
+  --color-fg-warning: var(--color-palette-orange);
+  --color-fg-critical: var(--color-palette-red);
+  --color-fg-positive: #435016;
+
+  --color-stroke-neutral: #d5d7db;
+  --color-stroke-neutral-weak: #dcdee3;
+  --color-stroke-brand-solid: var(--color-palette-gold);
+  --color-stroke-brand-weak: var(--color-palette-gold-weak);
+  --color-stroke-neutral-contrast: #1a1c20;
+  --color-stroke-critical-solid: var(--color-palette-red);
+  --color-stroke-focus-ring: #5e98fe;
+}
+
+/* Provisional documentation shell tokens, independent of the product palette. */
 :root {
   font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif;
   color: var(--color-text);
@@ -9,13 +53,13 @@
   --color-background: #ffffff;
   --color-surface: #fbfaf8;
   --color-surface-muted: #f5f4f1;
-  --color-text: #292824;
+  --color-text: var(--color-fg-neutral);
   --color-text-secondary: #77756f;
   --color-text-muted: #a09c94;
   --color-border: #eeece7;
-  --color-accent: #e96832;
-  --color-accent-soft: #fff0e7;
-  --color-accent-text: #cb5425;
+  --color-accent: var(--color-bg-brand-solid);
+  --color-accent-soft: var(--color-bg-brand-weak);
+  --color-accent-text: var(--color-fg-neutral);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;

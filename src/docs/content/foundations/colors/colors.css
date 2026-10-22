@@ -1,0 +1,51 @@
+.colors-doc { color: var(--color-text); }
+.colors-doc-intro { margin: 0 0 20px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.colors-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.colors-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.colors-doc-grid > li { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.colors-doc-chip { height: 92px; border-bottom: 1px solid var(--color-border); }
+.colors-doc-card-content { padding: 14px 16px 16px; }
+.colors-doc-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.colors-doc-card-heading h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.colors-doc-copy { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; margin: -5px -6px -5px 0; border-radius: var(--radius-sm); color: var(--color-text-secondary); }
+.colors-doc-copy:hover { background: var(--color-surface-muted); color: var(--color-text); }
+.colors-doc-hex { display: block; margin-top: 6px; font-size: 12px; color: var(--color-text-secondary); user-select: all; }
+.colors-doc-card-content p { margin: 7px 0 0; color: var(--color-text-secondary); font-size: 11px; }
+.colors-doc-copy-status { min-height: 21px; margin: 8px 0 0; color: var(--color-text-secondary); font-size: 11px; }
+.colors-doc-note { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 18px 20px; }
+.colors-doc-note strong { font-size: 12px; font-weight: 600; }
+.colors-doc-note p { margin: 8px 0 10px; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; word-break: keep-all; }
+.colors-doc-note a, .colors-doc-source { color: var(--color-accent-text); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.colors-doc-status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.colors-doc-status-grid > li { padding: 18px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-background); }
+.colors-doc-status-grid h3 { margin: 0; color: var(--color-text-secondary); font-size: 11px; font-weight: 500; }
+.colors-doc-status-example { display: flex; align-items: center; gap: 8px; margin: 18px 0 14px; font-size: 13px; font-weight: 500; word-break: keep-all; }
+.colors-doc-status-example svg { flex-shrink: 0; }
+.colors-doc-role-group { margin: 28px 0; }
+.colors-doc-role-group > h3 { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+.colors-doc-role-group > h3 span { color: var(--color-text-secondary); font-size: 10px; font-weight: 400; }
+.colors-doc-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 12px; }
+.colors-doc-table thead { color: var(--color-text-secondary); background: var(--color-surface); }
+.colors-doc-table th, .colors-doc-table td { padding: 13px 12px; border-bottom: 1px solid var(--color-border); font-weight: 400; vertical-align: middle; }
+.colors-doc-table thead th { font-size: 10px; font-weight: 500; }
+.colors-doc-table th:last-child, .colors-doc-table td:last-child { width: 100px; }
+.colors-doc-table td code { color: var(--color-text-secondary); white-space: nowrap; user-select: all; }
+.colors-doc-token-cell { display: flex; gap: 12px; align-items: center; }
+.colors-doc-token-cell > div { min-width: 0; }
+.colors-doc-token-cell code { overflow-wrap: anywhere; font-size: 11px; }
+.colors-doc-token-cell p { margin: 4px 0 0; color: var(--color-text-secondary); font-size: 11px; }
+.colors-doc-dot { display: block; width: 32px; height: 32px; flex-shrink: 0; border-radius: 7px; border: 1px solid var(--color-border); }
+.colors-doc-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 480px) {
+  .colors-doc-status-grid { grid-template-columns: 1fr; }
+  .colors-doc-status-example { margin: 12px 0; }
+  .colors-doc-grid { gap: 12px; }
+  .colors-doc-chip { height: 76px; }
+  .colors-doc-card-content { padding: 12px; }
+  .colors-doc-card-heading h3 { font-size: 12px; }
+  .colors-doc-note { padding: 15px; }
+  .colors-doc-table th, .colors-doc-table td { padding: 12px 6px; }
+  .colors-doc-table th:last-child, .colors-doc-table td:last-child { width: 80px; }
+  .colors-doc-token-cell { gap: 8px; }
+  .colors-doc-dot { width: 24px; height: 24px; }
+}
