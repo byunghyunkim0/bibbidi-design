@@ -1,0 +1,41 @@
+.scroll-fog-doc { color: var(--color-fg-neutral); }
+.scroll-fog-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.scroll-fog-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.scroll-fog-doc-playground { width: 100%; min-width: 0; max-width: 520px; padding: 32px 24px; box-sizing: border-box; }
+.scroll-fog-doc-example { height: 280px; min-width: 0; width: 100%; overflow: visible; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-layer-default); }
+.scroll-fog-doc-example[data-surface='basement'] { background: var(--color-bg-layer-basement); }
+.scroll-fog-doc-example[data-surface='brand'] { background: var(--color-bg-brand-solid); }
+.scroll-fog-doc-items { display: grid; gap: 12px; box-sizing: border-box; }
+.scroll-fog-doc-items[data-layout='horizontal'] { display: flex; width: max-content; min-height: 100%; align-items: center; }
+.scroll-fog-doc-items[data-layout='grid'] { grid-template-columns: repeat(4, 220px); width: max-content; }
+.scroll-fog-doc-task { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 64px; padding: 16px; border: 1px solid var(--color-stroke-neutral-weak); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: var(--typography-t7); text-align: left; cursor: pointer; }
+.scroll-fog-doc-items[data-layout='horizontal'] .scroll-fog-doc-task { width: 190px; min-height: 140px; flex-direction: column; align-items: flex-start; justify-content: space-between; }
+.scroll-fog-doc-items[data-layout='grid'] .scroll-fog-doc-task { min-height: 120px; }
+.scroll-fog-doc-task[aria-pressed='true'] { background: var(--color-bg-brand-weak); border-color: var(--color-stroke-brand-solid); }
+.scroll-fog-doc-task:focus-visible { outline: 2px solid var(--color-stroke-focus-ring); outline-offset: 2px; }
+.scroll-fog-doc-number { display: grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--color-bg-neutral-weak); color: var(--color-fg-neutral-muted); font-size: 11px; }
+.scroll-fog-doc-task[aria-pressed='true'] .scroll-fog-doc-number { background: var(--color-bg-brand-solid); color: var(--color-fg-on-brand); }
+.scroll-fog-doc-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px 0; }
+.scroll-fog-doc-controls > label { display: grid; gap: 6px; flex: 1 1 100px; font-size: 11px; color: var(--color-text-secondary); }
+.scroll-fog-doc-controls select { min-width: 0; width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: inherit; }
+.scroll-fog-doc-controls .scroll-fog-doc-check { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 35px; }
+.scroll-fog-doc-check input { accent-color: var(--color-palette-ink); }
+.scroll-fog-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 12px; line-height: 1.8; }
+.scroll-fog-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.scroll-fog-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.scroll-fog-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.scroll-fog-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.scroll-fog-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.scroll-fog-doc-source, .scroll-fog-doc-note { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.scroll-fog-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.scroll-fog-doc-api-label { margin-top: 24px; }
+.scroll-fog-doc-table-wrap { overflow-x: auto; }
+.scroll-fog-doc-table { border-collapse: collapse; width: 100%; min-width: 660px; text-align: left; font-size: 12px; }
+.scroll-fog-doc-table th, .scroll-fog-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.scroll-fog-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.scroll-fog-doc-table td { color: var(--color-text-secondary); }
+.scroll-fog-doc-table td:nth-child(2) { min-width: 160px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .scroll-fog-doc-playground { padding: 24px 12px; }
+  .scroll-fog-doc-controls { gap: 12px; }
+}
