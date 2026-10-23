@@ -1,0 +1,46 @@
+.popover-doc { min-width: 0; color: var(--color-fg-neutral); }
+.popover-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.popover-doc-stack { display: grid; gap: 24px; }
+.popover-doc-intro { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.popover-doc-playground { box-sizing: border-box; width: 100%; max-width: 440px; min-width: 0; padding: 36px 24px 24px; }
+.popover-doc-card { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-layer-default); }
+.popover-doc-eyebrow { color: var(--color-fg-neutral-muted); font-size: 10px; letter-spacing: .12em; }
+.popover-doc-card h3 { margin: 12px 0 6px; font: var(--typography-t5-medium); }
+.popover-doc-card p { margin: 0; color: var(--color-fg-neutral-muted); font: var(--typography-t7); line-height: 1.7; }
+.popover-doc-card-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-block: 24px; padding-block: 16px; border-block: 1px solid var(--color-stroke-neutral-weak); }
+.popover-doc-card-total span { color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
+.popover-doc-card-total strong { font: var(--typography-t4); }
+.popover-doc-feedback { margin: 16px 0 0; color: var(--color-text-secondary); font: var(--typography-t7); text-align: center; }
+.popover-doc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 0; }
+.popover-doc-controls label, .popover-doc-check { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); font-size: 12px; cursor: pointer; }
+.popover-doc-controls select { padding: 7px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-fg-neutral); font: inherit; }
+.popover-doc input { accent-color: var(--color-palette-ink); }
+.popover-doc-code { margin: 0; padding: 20px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 12px; line-height: 1.8; }
+.popover-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.popover-doc-note { margin: 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; overflow-wrap: anywhere; }
+.popover-doc-note a { text-decoration: underline; text-underline-offset: 3px; }
+.popover-doc-panel-note { margin: 0; color: var(--color-fg-neutral-muted); font: var(--typography-t7); line-height: 1.8; }
+.popover-doc-setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; font: var(--typography-t6); }
+.popover-doc-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.popover-doc-example, .popover-doc-state-example { padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.popover-doc-example > .popover-doc-note { margin-top: 16px; }
+.popover-doc-state-example { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.popover-doc-anatomy { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.popover-doc-anatomy > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 16px; border-radius: var(--radius-sm); background: var(--color-bg-brand-weak); }
+.popover-doc-anatomy span { color: var(--color-fg-neutral-muted); font-size: 12px; }
+.popover-doc-widths { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 32px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.popover-doc-placement-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; padding: 48px 24px; }
+.popover-doc-field { display: grid; gap: 8px; color: var(--color-fg-neutral); font: var(--typography-t7); }
+.popover-doc-field input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px; border: 1px solid var(--color-stroke-neutral); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: var(--typography-t6); }
+.popover-doc-field input:focus-visible { outline: 2px solid var(--color-stroke-focus-ring); outline-offset: 2px; }
+.popover-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.popover-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.popover-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.popover-doc-table-wrap { max-width: 100%; overflow-x: auto; }
+.popover-doc-table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.popover-doc-table th, .popover-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.popover-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.popover-doc-table td { color: var(--color-text-secondary); }
+.popover-doc-table td:nth-child(2) { min-width: 150px; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .popover-doc-comparison { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .popover-doc-playground { padding: 24px 16px; } .popover-doc-card { padding: 20px; } }
