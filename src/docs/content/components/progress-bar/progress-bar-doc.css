@@ -1,0 +1,39 @@
+.progress-bar-doc { color: var(--color-fg-neutral); }
+.progress-bar-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.progress-bar-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.progress-bar-doc-playground { width: 100%; min-width: 0; max-width: 520px; padding: 40px 24px; box-sizing: border-box; }
+.progress-bar-doc-card { padding: 28px; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg-layer-default); }
+.progress-bar-doc-eyebrow { display: block; margin-bottom: 18px; color: var(--color-text-secondary); font-size: 10px; letter-spacing: .12em; }
+.progress-bar-doc-summary { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 18px; }
+.progress-bar-doc-summary strong { font: var(--typography-t6-medium); }
+.progress-bar-doc-summary > span { font: var(--typography-t4); }
+.progress-bar-doc-card > p { margin: 14px 0 0; color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
+.progress-bar-doc-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px 0; }
+.progress-bar-doc-controls > label { display: grid; gap: 6px; flex: 1 1 100px; min-width: 0; font-size: 11px; color: var(--color-text-secondary); }
+.progress-bar-doc-controls select { min-width: 0; width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: inherit; }
+.progress-bar-doc-controls input { accent-color: var(--color-palette-ink); }
+.progress-bar-doc-controls input[type='range'] { width: 100%; min-width: 0; min-height: 35px; margin: 0; }
+.progress-bar-doc-controls .progress-bar-doc-check { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; min-height: 35px; }
+.progress-bar-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 12px; line-height: 1.8; }
+.progress-bar-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.progress-bar-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.progress-bar-doc-row { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 12px; font-size: 12px; }
+.progress-bar-doc-row > code { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.progress-bar-doc-example { padding: 24px; background: var(--color-bg-layer-basement); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.progress-bar-doc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.progress-bar-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.progress-bar-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.progress-bar-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.progress-bar-doc-source, .progress-bar-doc-note { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.progress-bar-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.progress-bar-doc-table-wrap { overflow-x: auto; }
+.progress-bar-doc-table { border-collapse: collapse; width: 100%; min-width: 660px; text-align: left; font-size: 12px; }
+.progress-bar-doc-table th, .progress-bar-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.progress-bar-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.progress-bar-doc-table td { color: var(--color-text-secondary); }
+.progress-bar-doc-table td:nth-child(2) { min-width: 160px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .progress-bar-doc-playground { padding: 24px 12px; }
+  .progress-bar-doc-card { padding: 20px; }
+  .progress-bar-doc-controls { gap: 12px; }
+}

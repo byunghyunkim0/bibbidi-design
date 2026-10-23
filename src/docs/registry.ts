@@ -23,13 +23,14 @@ import dialog from './content/components/dialog/document';
 import toast from './content/components/toast/document';
 import tooltip from './content/components/tooltip/document';
 import stepper from './content/components/stepper/document';
+import progressBar from './content/components/progress-bar/document';
 import type { DocGroup, DocPage } from './types';
 
 // Register a document once. This order drives navigation, search, and previous/next links.
 const documents: DocPage[] = [
   colors, typography, layout,
   button, iconButton, textField, textarea, checkbox, radio, switchDoc,
-  badge, tabs, segmentedControl, scrollFog, gridList, select, menu, topNavigation, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper,
+  badge, tabs, segmentedControl, scrollFog, gridList, select, menu, topNavigation, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [
