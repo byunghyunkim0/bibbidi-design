@@ -126,3 +126,27 @@
   --text-base: 14px;
   --text-lg: 16px;
 }
+
+/* Bibbidi layout guidance: page containers exclude the outer page margin.
+   Breakpoint tokens are reference values; CSS media queries use literal widths. */
+:root {
+  --layout-width-content: 1040px;
+  --layout-width-wide: 1280px;
+  --layout-width-auth: 960px;
+  --layout-width-focus: 480px;
+  --layout-width-login-form: 352px;
+  --layout-width-category: 176px;
+  --layout-width-detail: 400px;
+  --layout-width-main-min: 560px;
+  --layout-breakpoint-md: 768px;
+  --layout-breakpoint-lg: 1280px;
+  --layout-breakpoint-xl: 1440px;
+  --layout-margin-mobile: 16px;
+  --layout-margin-tablet: 24px;
+  --layout-margin-desktop: 32px;
+  --layout-gutter-mobile: 16px;
+  --layout-gutter-desktop: 24px;
+  --layout-columns-mobile: 4;
+  --layout-columns-tablet: 8;
+  --layout-columns-desktop: 12;
+}
