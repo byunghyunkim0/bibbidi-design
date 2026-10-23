@@ -1,0 +1,43 @@
+.checkbox-doc { min-width: 0; color: var(--color-fg-neutral); }
+.checkbox-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.checkbox-doc-intro { margin: 0 0 18px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.checkbox-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.checkbox-doc-stack > .checkbox-doc-intro { margin: 0; }
+.checkbox-doc-playground { display: grid; gap: 24px; width: 100%; max-width: 480px; min-width: 0; padding: 48px 24px; }
+.checkbox-doc-option { display: flex; align-items: center; gap: 8px; min-width: 0; font: var(--typography-t6); cursor: pointer; overflow-wrap: anywhere; }
+.checkbox-doc-option strong { font: var(--typography-t5-medium); }
+.checkbox-doc-description { display: block; margin-top: 4px; color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
+.checkbox-doc-selection { display: flex; justify-content: space-between; gap: 12px; margin: 0; color: var(--color-text-secondary); font-size: 12px; }
+.checkbox-doc-selection strong { font-weight: var(--font-weight-medium); color: var(--color-fg-neutral); }
+.checkbox-doc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 18px 0; }
+.checkbox-doc-controls label { display: flex; align-items: center; gap: 6px; color: var(--color-text-secondary); font-size: 12px; cursor: pointer; }
+.checkbox-doc-controls select { padding: 5px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-fg-neutral); font: inherit; }
+.checkbox-doc-controls input { accent-color: var(--color-palette-ink); }
+.checkbox-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 12px; line-height: 1.8; }
+.checkbox-doc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.checkbox-doc-card { min-width: 0; padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.checkbox-doc-card h3, .checkbox-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.checkbox-doc-sizes { display: flex; flex-wrap: wrap; gap: 36px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.checkbox-doc-sizes > div { display: grid; justify-items: center; gap: 10px; }
+.checkbox-doc-sizes > div > span { color: var(--color-text-secondary); font-size: 12px; }
+.checkbox-doc-form { display: grid; justify-items: start; gap: 8px; padding: 18px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.checkbox-doc-fieldset { display: flex; flex-wrap: wrap; gap: 24px; min-width: 0; margin: 0; padding: 16px 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.checkbox-doc-fieldset legend { padding: 0 8px; color: var(--color-text-secondary); font-size: 12px; }
+.checkbox-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.checkbox-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.checkbox-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.checkbox-doc-source, .checkbox-doc-note { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.checkbox-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.checkbox-doc-api-title { margin-top: 28px; }
+.checkbox-doc-table-wrap { overflow-x: auto; }
+.checkbox-doc-table { width: 100%; min-width: 640px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.checkbox-doc-table th, .checkbox-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.checkbox-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.checkbox-doc-table td { color: var(--color-text-secondary); }
+.checkbox-doc-table td:nth-child(2) { min-width: 160px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .checkbox-doc-playground { padding: 32px 12px; }
+  .checkbox-doc-grid { grid-template-columns: minmax(0, 1fr); }
+  .checkbox-doc-controls { gap: 16px; }
+  .checkbox-doc-fieldset { gap: 8px 16px; }
+}
