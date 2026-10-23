@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "test:tokens": "node scripts/check-token-docs.mjs",
     "test:popover": "node scripts/check-popover-placement.mjs",
+    "test:layout": "node scripts/check-workspace-layout.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
