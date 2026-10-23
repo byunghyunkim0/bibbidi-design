@@ -1,0 +1,39 @@
+.accordion-doc { min-width: 0; color: var(--color-fg-neutral); }
+.accordion-doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.accordion-doc-intro { margin: 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.85; word-break: keep-all; overflow-wrap: anywhere; }
+.accordion-doc-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.accordion-doc-playground { width: 100%; max-width: 600px; min-width: 0; padding: 40px 24px; }
+.accordion-doc-preview-heading { margin-bottom: 24px; }
+.accordion-doc-preview-heading > span { color: var(--color-fg-neutral-muted); font-size: 10px; letter-spacing: .16em; }
+.accordion-doc-preview-heading > h3 { margin: 8px 0 0; font: var(--typography-t5-medium); }
+.accordion-doc-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; padding: 18px 0; }
+.accordion-doc-controls > label { display: grid; flex: 1 1 140px; gap: 6px; color: var(--color-text-secondary); font-size: 11px; }
+.accordion-doc-controls select { min-width: 0; width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg-layer-default); color: var(--color-fg-neutral); font: inherit; }
+.accordion-doc-controls .accordion-doc-check { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; min-height: 35px; }
+.accordion-doc-check input { accent-color: var(--color-palette-ink); }
+.accordion-doc-code { margin: 18px 0 0; padding: 20px; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-size: 12px; line-height: 1.8; }
+.accordion-doc-stack > .accordion-doc-code { margin-top: 0; }
+.accordion-doc-example { width: 100%; max-width: 600px; min-width: 0; padding: 40px 24px; }
+.accordion-doc-parts, .accordion-doc-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.accordion-doc-parts > div { padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.accordion-doc-parts strong { font-size: 13px; font-weight: 500; }
+.accordion-doc-parts p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.accordion-doc-label { margin: 0 0 12px; color: var(--color-text-secondary); font-size: 12px; font-weight: 500; }
+.accordion-doc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.accordion-doc-note, .accordion-doc-source { margin: 18px 0 0; color: var(--color-text-secondary); font-size: 11px; line-height: 1.85; }
+.accordion-doc-stack > .accordion-doc-note { margin-top: 0; }
+.accordion-doc-source a { text-decoration: underline; text-underline-offset: 3px; }
+.accordion-doc-guidelines { display: grid; gap: 22px; margin: 0; padding: 24px; list-style: none; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.accordion-doc-guidelines strong { font-size: 13px; font-weight: 500; }
+.accordion-doc-guidelines p { margin: 6px 0 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.accordion-doc-table-wrap { overflow-x: auto; }
+.accordion-doc-table { width: 100%; min-width: 560px; border-collapse: collapse; text-align: left; font-size: 12px; }
+.accordion-doc-table th, .accordion-doc-table td { padding: 14px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; font-weight: 400; }
+.accordion-doc-table thead { background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; }
+.accordion-doc-table td { color: var(--color-text-secondary); }
+.accordion-doc-table td:nth-child(2) { min-width: 140px; }
+@media (max-width: 700px) {
+  .accordion-doc-playground, .accordion-doc-example { padding: 28px 12px; }
+  .accordion-doc-comparison, .accordion-doc-parts { grid-template-columns: minmax(0, 1fr); }
+  .accordion-doc-controls { gap: 12px; }
+}
