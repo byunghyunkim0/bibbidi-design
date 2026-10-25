@@ -22,6 +22,7 @@ import popover from './content/components/popover/document';
 import topNavigation from './content/components/top-navigation/document';
 import selectBox from './content/components/select-box/document';
 import datePicker from './content/components/date-picker/document';
+import timePicker from './content/components/time-picker/document';
 import bottomSheet from './content/components/bottom-sheet/document';
 import dialog from './content/components/dialog/document';
 import toast from './content/components/toast/document';
@@ -36,7 +37,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography, layout,
   appLayout, pageContainer, workspaceLayout, button, iconButton, textField, textarea, checkbox, switchDoc,
-  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, result,
+  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, result,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [

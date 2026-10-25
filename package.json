@@ -10,6 +10,7 @@
     "test:popover": "node scripts/check-popover-placement.mjs",
     "test:layout": "node scripts/check-workspace-layout.mjs",
     "test:app-layout": "node scripts/check-app-layout.mjs",
+    "test:time-picker": "node scripts/check-time-picker.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
