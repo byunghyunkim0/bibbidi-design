@@ -16,6 +16,15 @@
   overscroll-behavior-y: contain;
   scroll-padding-block-start: var(--app-layout-header-height, 0px);
 }
+/* Hide only the active page scroller; nested panels retain their own scrollbars. */
+.bibbidi-app-layout[data-scroll='contained'][data-hide-scroll-bar],
+html:has(.bibbidi-app-layout[data-scroll='document'][data-hide-scroll-bar]) {
+  scrollbar-width: none;
+}
+.bibbidi-app-layout[data-scroll='contained'][data-hide-scroll-bar]::-webkit-scrollbar,
+html:has(.bibbidi-app-layout[data-scroll='document'][data-hide-scroll-bar])::-webkit-scrollbar {
+  display: none;
+}
 .bibbidi-app-layout-header {
   position: relative;
   z-index: 2;

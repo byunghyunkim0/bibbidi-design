@@ -11,8 +11,9 @@ export function HeaderExample() {
   const [position, setPosition] = useState<AppLayoutHeaderPosition>('sticky');
   const [tone, setTone] = useState<AppLayoutHeaderTone>('fade');
   const [scroll, setScroll] = useState<AppLayoutScroll>('document');
+  const [hideScrollBar, setHideScrollBar] = useState(true);
   const [checked, setChecked] = useState<string[]>([]);
-  return <AppLayout className="app-header-example" scroll={scroll} headerPosition={position} headerTone={tone}
+  return <AppLayout className="app-header-example" scroll={scroll} hideScrollBar={hideScrollBar} headerPosition={position} headerTone={tone}
     role={scroll === 'contained' ? 'region' : undefined} aria-label={scroll === 'contained' ? '서비스 화면' : undefined}
     tabIndex={scroll === 'contained' ? 0 : undefined}
     header={<header>
@@ -22,6 +23,7 @@ export function HeaderExample() {
           <label>헤더<select value={position} onChange={(event) => setPosition(event.target.value as AppLayoutHeaderPosition)}><option value="sticky">상단 유지</option><option value="static">일반 흐름</option></select></label>
           <label>배경<select value={tone} onChange={(event) => setTone(event.target.value as AppLayoutHeaderTone)}><option value="fade">아래로 사라짐</option><option value="solid">단색</option></select></label>
           <label>스크롤<select value={scroll} onChange={(event) => setScroll(event.target.value as AppLayoutScroll)}><option value="document">문서 전체</option><option value="contained">레이아웃 내부</option></select></label>
+          <label><input type="checkbox" checked={hideScrollBar} onChange={(event) => setHideScrollBar(event.target.checked)} />스크롤바 숨기기</label>
         </div>
       </PageContainer>
     </header>}>

@@ -10,11 +10,12 @@ export type AppLayoutProps = ComponentPropsWithRef<'div'> & {
   headerPosition?: AppLayoutHeaderPosition;
   headerTone?: AppLayoutHeaderTone;
   scroll?: AppLayoutScroll;
+  hideScrollBar?: boolean;
 };
 
 /** The full-width product surface, outside page width and spacing constraints. */
 export function AppLayout({ header, headerPosition = 'static', headerTone = 'solid',
-  scroll = 'document', children, className, ref, ...props }: AppLayoutProps) {
+  scroll = 'document', hideScrollBar = false, children, className, ref, ...props }: AppLayoutProps) {
   const root = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const hasHeader = header !== undefined && header !== null && header !== false;
@@ -36,7 +37,8 @@ export function AppLayout({ header, headerPosition = 'static', headerTone = 'sol
   }, [hasHeader, headerPosition]);
 
   return <div {...props} ref={root} className={['bibbidi-app-layout', className].filter(Boolean).join(' ')}
-    data-scroll={scroll} data-header-position={hasHeader ? headerPosition : undefined}>
+    data-scroll={scroll} data-hide-scroll-bar={hideScrollBar || undefined}
+    data-header-position={hasHeader ? headerPosition : undefined}>
     {hasHeader && <div ref={headerRef} className="bibbidi-app-layout-header" data-tone={headerTone}>{header}</div>}
     {children}
   </div>;

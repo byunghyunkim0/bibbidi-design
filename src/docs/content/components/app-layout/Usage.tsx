@@ -12,6 +12,7 @@ import { WorkspaceLayout } from './components/workspace-layout';
   headerPosition="sticky"
   headerTone="fade"
   scroll="document"
+  hideScrollBar
 >
   <main>
     <PageContainer width="wide">

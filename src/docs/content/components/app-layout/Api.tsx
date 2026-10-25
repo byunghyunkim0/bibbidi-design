@@ -12,6 +12,7 @@ import type {
   headerPosition="sticky"
   headerTone="fade"
   scroll="contained"
+  hideScrollBar
 >
   <main>{children}</main>
 </AppLayout>`}</code></pre>
@@ -23,6 +24,7 @@ import type {
           <tr><th scope="row">headerPosition</th><td><code>'static' | 'sticky'</code></td><td>기본 static. sticky는 같은 스크롤 영역의 상단 0에 유지해요.</td></tr>
           <tr><th scope="row">headerTone</th><td><code>'solid' | 'fade'</code></td><td>기본 solid. fade는 헤더 콘텐츠 아래에 투명 그라디언트를 더해요.</td></tr>
           <tr><th scope="row">scroll</th><td><code>'document' | 'contained'</code></td><td>기본 document. contained는 화면 높이에서 AppLayout 자체가 스크롤돼요.</td></tr>
+          <tr><th scope="row">hideScrollBar</th><td>boolean</td><td>기본 false. 스크롤 동작을 유지하고 페이지 스크롤바만 숨겨요. document는 문서, contained는 AppLayout 자체에 적용해요.</td></tr>
           <tr><th scope="row">className / style</th><td>표준 div 속성</td><td>최상위 요소에 적용할 추가 스타일</td></tr>
           <tr><th scope="row">ref / onScroll</th><td>표준 div 속성</td><td>최상위 요소와 이벤트. contained에서는 이 요소가 실제 스크롤 영역이에요.</td></tr>
           <tr><th scope="row">기타 div 속성</th><td>ComponentPropsWithRef&lt;'div'&gt;</td><td>id, data-*, aria-*와 이벤트 등을 전달</td></tr>

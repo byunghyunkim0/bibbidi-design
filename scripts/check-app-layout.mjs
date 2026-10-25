@@ -71,19 +71,27 @@ try {
   assert.equal(element.style.getPropertyValue('--app-layout-header-height'), '176px', 'wrapped or resized headers update the scroll offset');
 
   element.scrollTop = 300;
-  await act(() => reactRoot.render(page({ header, headerPosition: 'sticky', headerTone: 'solid', scroll: 'contained' })));
+  await act(() => reactRoot.render(page({ header, headerPosition: 'sticky', headerTone: 'solid', scroll: 'contained', hideScrollBar: true })));
   assert.equal(ref.current, element, 'changing modes keeps the root scroll target');
   assert.equal(element.scrollTop, 300);
   assert.equal(element.querySelector('input'), input, 'mode changes do not remount form content');
   assert.equal(input.value, '작성 중인 메모');
   assert.equal(element.dataset.scroll, 'contained');
   assert.equal(dom.window.getComputedStyle(element).overflow, 'auto', 'the root owns contained scrolling');
+  assert.equal(dom.window.getComputedStyle(element).scrollbarWidth, 'none');
+  assert.notEqual(dom.window.getComputedStyle(document.documentElement).scrollbarWidth, 'none', 'contained mode does not hide a different document scroller');
   assert.equal(sticky.dataset.tone, 'solid');
   await act(() => element.dispatchEvent(new dom.window.Event('scroll')));
   assert.equal(scrollEvents, 1, 'onScroll reaches the actual contained scroll element');
 
+  await act(() => reactRoot.render(page({ header, headerPosition: 'sticky', scroll: 'document', hideScrollBar: true })));
+  assert.equal(dom.window.getComputedStyle(document.documentElement).scrollbarWidth, 'none');
+  assert.equal(element.scrollTop, 300);
+  assert.equal(element.querySelector('input'), input);
+
   const activeObserver = observers.at(-1);
   await act(() => reactRoot.render(page({ header, headerPosition: 'static' })));
+  assert.notEqual(dom.window.getComputedStyle(document.documentElement).scrollbarWidth, 'none', 'disabling the option restores the document scrollbar');
   assert(activeObserver.disconnected);
   assert.equal(dom.window.getComputedStyle(sticky).position, 'relative', 'static headers return to normal flow');
   assert.equal(element.style.getPropertyValue('--app-layout-header-height'), '', 'static headers leave no stale scroll offset');
