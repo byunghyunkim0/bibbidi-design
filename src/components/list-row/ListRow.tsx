@@ -15,6 +15,7 @@ type RowOptions = {
   horizontalPadding?: ListRowHorizontalPadding;
   withArrow?: boolean;
   withTouchEffect?: boolean;
+  selected?: boolean;
   disabled?: boolean;
   disabledStyle?: 'type1' | 'type2';
 };
@@ -27,7 +28,7 @@ export type ListRowProps = RowOptions & (ActionProps | StaticProps);
 function ListRowRoot({
   left, contents, right, leftAlignment = 'center', rightAlignment = 'center',
   border = 'indented', verticalPadding = 'medium', horizontalPadding = 'medium',
-  withArrow = false, withTouchEffect = true, disabled = false, disabledStyle = 'type1',
+  withArrow = false, withTouchEffect = true, selected = false, disabled = false, disabledStyle = 'type1',
   className, ...props
 }: ListRowProps) {
   const unavailable = disabled || props['aria-disabled'] === true || props['aria-disabled'] === 'true';
@@ -36,6 +37,7 @@ function ListRowRoot({
     'data-border': border,
     'data-vertical-padding': verticalPadding,
     'data-horizontal-padding': horizontalPadding,
+    'data-selected': selected || undefined,
     'data-disabled': unavailable || undefined,
     'data-disabled-style': disabledStyle,
     'data-touch-effect': (!!props.onClick && withTouchEffect) || undefined,

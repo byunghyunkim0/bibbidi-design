@@ -9,6 +9,7 @@ const tables = [
     ['withArrow', 'boolean', 'false', '오른쪽 끝의 장식용 화살표'],
     ['onClick', 'MouseEventHandler<HTMLButtonElement>', '—', '지정하면 type="button"으로 렌더링. 생략하면 div'],
     ['withTouchEffect', 'boolean', 'true', '행 버튼의 호버·누름 배경. 정적 행에는 적용하지 않아요.'],
+    ['selected', 'boolean', 'false', '선택한 행에 약한 Gold 배경과 왼쪽 강조선 표시. 접근성 속성은 사용처에서 지정'],
     ['disabled', 'boolean', 'false', '행 버튼의 실행·초점을 차단. 정적 행의 내부 컨트롤은 개별 설정 필요'],
     ['disabledStyle', "'type1' | 'type2'", 'type1', 'type1은 콘텐츠를 연하게, type2는 중립 배경도 표시'],
     ['aria-disabled', 'boolean | "true" | "false"', '—', '행 버튼의 탭 순서를 유지하며 실행을 차단'],

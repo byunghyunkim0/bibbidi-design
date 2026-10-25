@@ -4,6 +4,7 @@ import { ListRow } from '../../../../components/list-row';
 
 export function States() {
   const [count, setCount] = useState(0);
+  const [category, setCategory] = useState('예식장');
   const [loading, setLoading] = useState(true);
   return <div className="list-row-doc list-row-doc-stack">
     <p className="list-row-doc-intro">onClick을 전달하면 행 전체가 네이티브 버튼이 돼요. 호버에는 중립 배경, 누르는 동안에는 연한 Gold 배경을 표시해요. 화살표는 상세 화면으로 이동하는 행에 사용하고, 자체 동작은 갖지 않아요.</p>
@@ -15,6 +16,16 @@ export function States() {
       <ListRow aria-disabled="true" contents={<ListRow.Texts top="예약 준비 중" bottom="탭 순서에 남아 있지만 실행되지 않아요" />} onClick={() => setCount((value) => value + 1)} />
     </div>
     <p className="list-row-doc-feedback" role="status">실행 횟수: {count}</p>
+    <div>
+      <h3 className="list-row-doc-label">선택 상태</h3>
+      <div className="list-row-doc-surface">
+        {['예식장', '스튜디오'].map((name) => <ListRow key={name} border="none"
+          selected={category === name} aria-pressed={category === name}
+          contents={<ListRow.Texts top={name} />} onClick={() => setCategory(name)} />)}
+        <ListRow selected disabled contents={<ListRow.Texts top="선택된 비활성 행" />} onClick={() => {}} />
+      </div>
+      <p className="list-row-doc-note">selected는 약한 Gold 배경과 왼쪽 강조선으로 현재 행을 표시해요. 호버와 터치 효과를 꺼도 선택 표시는 유지하며, disabled와 함께 사용할 수 있어요.</p>
+    </div>
     <div>
       <h3 className="list-row-doc-label">로딩 · 실제 행과 같은 여백</h3>
       <div className="list-row-doc-surface">{loading ? <ListRow.Loader type="circle" aria-label="방문 일정을 불러오는 중" /> : <ListRow border="none" left={<ListRow.Asset shape="circle" aria-hidden="true"><CalendarDays size={22} /></ListRow.Asset>} contents={<ListRow.Texts top="웨딩홀 방문 일정" bottom="10월 31일 토요일 · 오후 2시" />} />}</div>
