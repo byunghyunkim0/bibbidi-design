@@ -1,6 +1,7 @@
 import colors from './content/foundations/colors/document';
 import typography from './content/foundations/typography/document';
 import layout from './content/foundations/layout/document';
+import appLayout from './content/components/app-layout/document';
 import pageContainer from './content/components/page-container/document';
 import workspaceLayout from './content/components/workspace-layout/document';
 import button from './content/components/button/document';
@@ -35,7 +36,7 @@ import type { DocGroup, DocPage } from './types';
 // Register a document once. This order drives navigation, search, and previous/next links.
 const documents: DocPage[] = [
   colors, typography, layout,
-  pageContainer, workspaceLayout, button, iconButton, textField, textarea, checkbox, radio, switchDoc,
+  appLayout, pageContainer, workspaceLayout, button, iconButton, textField, textarea, checkbox, radio, switchDoc,
   badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, result,
 ];
 

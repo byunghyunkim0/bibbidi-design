@@ -1,0 +1,9 @@
+.bibbidi-app-layout {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--color-bg-layer-basement);
+  color: var(--color-fg-neutral);
+}

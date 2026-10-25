@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { AppLayout } from '../../../../../components/app-layout';
 import { PageContainer } from '../../../../../components/page-container';
 import { WorkspaceLayout } from '../../../../../components/workspace-layout';
 import { Button } from '../../../../../components/button';
@@ -40,7 +41,7 @@ export function WorkspaceExample() {
     <p>창 너비를 바꿔도 선택한 항목과 메모가 유지돼요.</p>
   </div>;
 
-  return <>
+  return <AppLayout className="workspace-example">
     <div className="workspace-example-options" aria-label="예제 설정">
       <div><label htmlFor="workspace-example-screen">화면</label><select id="workspace-example-screen" value={screen} onChange={(event) => setScreen(event.target.value)}><option value="checklist">체크리스트</option><option value="calendar">캘린더</option></select></div>
       <label><input type="checkbox" checked={showNavigation} onChange={(event) => setShowNavigation(event.target.checked)} />카테고리 영역</label>
@@ -93,5 +94,5 @@ export function WorkspaceExample() {
         </div>
       </PageContainer>
     </main>
-  </>;
+  </AppLayout>;
 }

@@ -4,7 +4,7 @@ import { layoutNumber, layoutTokens } from './layout-data';
 export function Tokens() {
   const md = layoutNumber('--layout-breakpoint-md'), lg = layoutNumber('--layout-breakpoint-lg'), xl = layoutNumber('--layout-breakpoint-xl');
   return <div className="layout-doc layout-doc-stack">
-    <p className="layout-doc-intro">레이아웃의 공통 값은 src/styles/tokens.css에서 관리해요. 표와 미리보기는 같은 토큰을 읽어요. React에서는 <a href="#/page-container">Page Container</a>와 <a href="#/workspace-layout">Workspace Layout</a>으로 적용할 수 있어요. 아래 CSS는 기준을 설명하는 예시이며, 좁은 부모 영역의 패널 전환은 Workspace Layout에서 실제 너비를 확인해 처리해요.</p>
+    <p className="layout-doc-intro">레이아웃의 공통 값은 src/styles/tokens.css에서 관리해요. 표와 미리보기는 같은 토큰을 읽어요. React에서는 화면 전체 배경에 <a href="#/app-layout">App Layout</a>, 본문 너비에 <a href="#/page-container">Page Container</a>, 영역 배치에 <a href="#/workspace-layout">Workspace Layout</a>을 사용해요. 아래 CSS는 기준을 설명하는 예시이며, 좁은 부모 영역의 패널 전환은 Workspace Layout에서 실제 너비를 확인해 처리해요.</p>
     <div className="layout-doc-table-wrap" tabIndex={0} role="region" aria-label="레이아웃 CSS 토큰"><table className="layout-doc-table"><thead><tr><th scope="col">토큰</th><th scope="col">현재 값</th><th scope="col">용도</th></tr></thead><tbody>{layoutTokens.map(([token, description]) => <tr key={token}><th scope="row"><code>{token}</code></th><td><code>{tokenValue(token)}</code></td><td>{description}</td></tr>)}</tbody></table></div>
     <div><h3 className="layout-doc-label">컨테이너와 반응형 여백</h3><pre className="layout-doc-code"><code>{`.page-container {
   --page-margin: var(--layout-margin-mobile);
