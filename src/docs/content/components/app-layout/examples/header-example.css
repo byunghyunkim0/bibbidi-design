@@ -1,0 +1,15 @@
+.app-header-example { font: var(--typography-t6); }
+.app-header-example-header { padding-block: 20px 16px; }
+.app-header-example-brand-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.app-header-example-brand { font: var(--typography-brand); }
+.app-header-example-brand > span { color: var(--color-bg-brand-solid); }
+.app-header-example a { font: var(--typography-t7); text-decoration: underline; text-underline-offset: 3px; }
+.app-header-example-controls { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 16px; }
+.app-header-example-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--typography-t7); }
+.app-header-example-controls select { max-width: 100%; padding: 8px; border: 1px solid var(--color-stroke-neutral-weak); border-radius: 8px; background: var(--color-bg-layer-default); color: inherit; font: inherit; }
+.app-header-example-main { display: grid; gap: 24px; padding-block: 24px 48px; }
+.app-header-example-main h1 { margin: 0; font: var(--typography-t2); }
+.app-header-example-main > p { margin: 0; color: var(--color-fg-neutral-muted); }
+.app-header-example-tasks { overflow: hidden; border: 1px solid var(--color-stroke-neutral-weak); border-radius: 16px; background: var(--color-bg-layer-default); }
+.app-header-example-check { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--color-bg-neutral-weak); font: var(--typography-t7); }
+.app-header-example-tasks [aria-pressed='true'] .app-header-example-check { background: var(--color-bg-brand-solid); color: var(--color-fg-on-brand); }

@@ -1,9 +1,43 @@
-import type { ComponentPropsWithRef } from 'react';
+import { useImperativeHandle, useLayoutEffect, useRef } from 'react';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
 import './AppLayout.css';
 
-export type AppLayoutProps = ComponentPropsWithRef<'div'>;
+export type AppLayoutScroll = 'document' | 'contained';
+export type AppLayoutHeaderPosition = 'static' | 'sticky';
+export type AppLayoutHeaderTone = 'solid' | 'fade';
+export type AppLayoutProps = ComponentPropsWithRef<'div'> & {
+  header?: ReactNode;
+  headerPosition?: AppLayoutHeaderPosition;
+  headerTone?: AppLayoutHeaderTone;
+  scroll?: AppLayoutScroll;
+};
 
 /** The full-width product surface, outside page width and spacing constraints. */
-export function AppLayout({ className, ...props }: AppLayoutProps) {
-  return <div {...props} className={['bibbidi-app-layout', className].filter(Boolean).join(' ')} />;
+export function AppLayout({ header, headerPosition = 'static', headerTone = 'solid',
+  scroll = 'document', children, className, ref, ...props }: AppLayoutProps) {
+  const root = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const hasHeader = header !== undefined && header !== null && header !== false;
+  useImperativeHandle(ref, () => root.current!, []);
+
+  useLayoutEffect(() => {
+    const element = root.current!;
+    const headerElement = headerRef.current;
+    if (!headerElement || headerPosition !== 'sticky') return;
+    // Include the fade area, and remeasure wrapped navigation or loaded fonts.
+    const update = () => element.style.setProperty('--app-layout-header-height', `${headerElement.getBoundingClientRect().height}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(headerElement);
+    return () => {
+      observer.disconnect();
+      element.style.removeProperty('--app-layout-header-height');
+    };
+  }, [hasHeader, headerPosition]);
+
+  return <div {...props} ref={root} className={['bibbidi-app-layout', className].filter(Boolean).join(' ')}
+    data-scroll={scroll} data-header-position={hasHeader ? headerPosition : undefined}>
+    {hasHeader && <div ref={headerRef} className="bibbidi-app-layout-header" data-tone={headerTone}>{header}</div>}
+    {children}
+  </div>;
 }

@@ -2,9 +2,9 @@ import { Preview } from '../../../components/Preview';
 
 export function LayoutPreview() {
   return <div className="app-layout-doc app-layout-doc-stack">
-    <Preview title="App Layout" caption="AppLayout · PageContainer · WorkspaceLayout 조합">
-      <iframe className="app-layout-doc-frame" title="App Layout 서비스 화면 미리보기" src="./workspace-preview.html" lang="ko" />
+    <Preview title="App Layout" caption="스크롤하며 헤더의 배치와 배경을 비교해보세요">
+      <iframe className="app-layout-doc-frame" title="App Layout 헤더와 본문 스크롤 미리보기" src="./app-layout-preview.html" lang="ko" />
     </Preview>
-    <p>밝은 회색 앱 배경은 본문 양옆과 내용 아래까지 채워요. 카드는 흰색 표면을 사용하며, 배경과 테두리로 영역을 구분해요. 내용이 길어지면 화면과 함께 늘어나요. <a href="./workspace-preview.html" target="_blank" rel="noreferrer">새 창에서 실제 크기로 보기 ↗</a></p>
+    <p>헤더 고정·배경·스크롤 방식을 바꿔보세요. 같은 화면에서 본문이 헤더 뒤로 지나가는 모습과 마지막 할 일로 이동하는 동작을 확인할 수 있어요. <a href="./app-layout-preview.html" target="_blank" rel="noreferrer">새 창에서 실제 크기로 보기 ↗</a></p>
   </div>;
 }
