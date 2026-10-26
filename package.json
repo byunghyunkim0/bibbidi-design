@@ -12,6 +12,7 @@
     "test:app-layout": "node scripts/check-app-layout.mjs",
     "test:time-picker": "node scripts/check-time-picker.mjs",
     "test:panel": "node scripts/check-panel.mjs",
+    "test:accordion": "node scripts/check-accordion.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

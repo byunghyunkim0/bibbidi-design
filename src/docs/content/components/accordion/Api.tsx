@@ -59,6 +59,13 @@ function PreparationGuide() {
 }`}</code></pre>
     <PropsTable title="AccordionProps" rows={rootProps} />
     <PropsTable title="AccordionItemProps" rows={itemProps} />
+    <PropsTable title="AccordionPrimitive" rows={[
+      ['Root', 'AccordionPrimitiveRootProps', '—', 'type, value, defaultValue, onValueChange, headingLevel, disabled와 div 속성. size·variant·highlight 등 외형 속성은 없어요.'],
+      ['Item', 'AccordionPrimitiveItemProps', '—', 'value, disabled와 div 속성. title·description·prefix 대신 하위 요소를 직접 조합해요.'],
+      ['Header', 'AccordionPrimitiveHeaderProps', '—', 'Root의 headingLevel로 제목 요소를 만들어요. children에는 Trigger만 넣으세요.'],
+      ['Trigger', 'AccordionPrimitiveTriggerProps', '—', '일반 button 속성과 ref를 제공해요. id·type·disabled·aria-expanded·aria-controls는 기본 요소가 관리해요. disabled는 Root나 Item에 지정하세요.'],
+      ['Content', 'AccordionPrimitiveContentProps', '—', '일반 div 속성과 ref를 제공해요. id·hidden과 접힌 상태의 display는 기본 요소가 관리하고 aria-labelledby는 Trigger에 기본 연결해요.'],
+    ]} />
     <p className="accordion-doc-note">그룹과 항목의 aria-disabled="true"도 disabled처럼 처리해요. ref는 각 div를 참조해요. 제어·비제어 방식은 사용 도중 전환하지 마세요. 프로그램에서 value를 바꾸는 경우 onValueChange는 호출하지 않아요. 숨긴 패널의 컴포넌트는 마운트를 유지하므로 데이터 요청이나 부수 효과는 사용처에서 관리하세요.</p>
   </div>;
 }
