@@ -1,7 +1,7 @@
 const rows = [
   ['value', 'string', '—', '외부에서 관리하는 24시간제 HH:mm 선택값. onChange와 함께 사용해요.'],
   ['defaultValue', 'string', "'00:00'", '내부 상태의 초기값. 마운트 시 한 번만 적용해요. value와 함께 사용하지 않아요.'],
-  ['onChange', '(value: string) => void', '—', '휠 선택이 바뀌면 HH:mm으로 전달해요. 초기값 반올림이나 속성 변경에는 호출하지 않아요.'],
+  ['onChange', '(value: string) => void', '—', '항목을 누르거나 키보드로 선택하면 같은 값도 HH:mm으로 전달해요. 스크롤은 값이 바뀔 때 전달하고 초기값 반올림이나 속성 변경에는 호출하지 않아요.'],
   ['minuteStep', '1 | 5 | 10 | 15 | 30', '5', '분 선택 간격. 입력값은 가까운 간격으로 반올림해 표시해요.'],
   ['disabled', 'boolean', 'false', '모든 조작을 막고 세 열을 Tab 순서에서 제외해요.'],
   ['readOnly', 'boolean', 'false', '선택은 바꿀 수 없지만 Tab으로 값에 접근할 수 있어요.'],

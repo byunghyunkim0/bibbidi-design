@@ -51,6 +51,13 @@ try {
   await render();
   assert.equal(ref.current.getAttribute('role'), 'group');
   assert.deepEqual(selected(), ['오전', '12', '00']);
+  assert.equal(changes.length, 0, 'mounting does not select a time');
+  await act(() => wheels()[2].dispatchEvent(new dom.window.Event('scroll')));
+  assert.equal(changes.length, 0, 'unchanged programmatic scrolling does not select a time');
+  await act(() => wheels()[2].firstElementChild.click());
+  assert.deepEqual(changes, ['00:00'], 'clicking the current option explicitly selects midnight');
+  await press(2, 'Home');
+  assert.deepEqual(changes, ['00:00', '00:00'], 'keyboard selection also publishes the current time');
   await press(0, 'End');
   assert.equal(changes.at(-1), '12:00', 'noon uses hour 12');
   await press(0, 'Home');
