@@ -36,4 +36,5 @@
 .select-doc-heading h3 { margin: 10px 0 6px; font: var(--typography-t4); }
 .select-doc-heading p { margin: 0 0 8px; color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
 .select-doc-actions { display: flex; justify-content: end; gap: 8px; }
+.select-doc-inline-row { display: flex; align-items: start; justify-content: space-between; gap: 16px; min-width: 0; }
 @media (max-width: 700px) { .select-doc-grid { grid-template-columns: minmax(0, 1fr); } }
