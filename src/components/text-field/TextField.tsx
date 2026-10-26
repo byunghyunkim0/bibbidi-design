@@ -9,6 +9,8 @@ type FieldProps = {
   label: string;
   variant?: TextFieldVariant;
   labelOption?: TextFieldLabelOption;
+  /** Visually hide the label even when a value is present; keep its accessible name. */
+  labelHidden?: boolean;
   help?: ReactNode;
   hasError?: boolean;
   prefix?: string;
@@ -22,7 +24,7 @@ export type TextFieldProps = Omit<ComponentPropsWithRef<'input'>, 'size' | 'pref
 };
 export type TextFieldClearableProps = Omit<TextFieldProps, 'right'> & { onClear?: () => void };
 export type TextFieldPasswordProps = Omit<TextFieldProps, 'right' | 'type'> & { onVisibilityChange?: (visible: boolean) => void };
-export type TextFieldButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'value' | 'prefix' | 'type'> & FieldProps & { value?: string; placeholder?: string };
+export type TextFieldButtonProps = Omit<ComponentPropsWithRef<'button'>, 'children' | 'value' | 'prefix' | 'type'> & FieldProps & { value?: string; placeholder?: string; required?: boolean };
 
 type InputProps = TextFieldProps & {
   clearable?: boolean;
@@ -30,7 +32,7 @@ type InputProps = TextFieldProps & {
   password?: boolean;
   onVisibilityChange?: (visible: boolean) => void;
 };
-function Input({ label, variant = 'box', labelOption = 'appear', help, hasError = false, prefix, suffix, right,
+function Input({ label, variant = 'box', labelOption = 'appear', labelHidden = false, help, hasError = false, prefix, suffix, right,
   id: providedId, className, style, ref, value, defaultValue = '', onChange, disabled, readOnly,
   clearable, onClear, password, onVisibilityChange, type = 'text',
   'aria-describedby': describedBy, 'aria-invalid': invalid, ...props }: InputProps) {
@@ -55,7 +57,7 @@ function Input({ label, variant = 'box', labelOption = 'appear', help, hasError 
   }, [value, defaultValue, props.form]);
   return <div className={['bibbidi-text-field', className].filter(Boolean).join(' ')} style={style}
     data-variant={variant} data-error={hasError || undefined} data-disabled={disabled || undefined} data-readonly={readOnly || undefined}>
-    <label className="bibbidi-text-field-label" data-hidden={labelOption === 'appear' && !current || undefined} htmlFor={id}>
+    <label className="bibbidi-text-field-label" data-hidden={labelHidden || (labelOption === 'appear' && !current) || undefined} htmlFor={id}>
       {label}{props.required && <span aria-hidden="true"> *</span>}
     </label>
     <div className="bibbidi-text-field-control">
@@ -78,17 +80,18 @@ function Input({ label, variant = 'box', labelOption = 'appear', help, hasError 
 function TextFieldBase(props: TextFieldProps) { return <Input {...props} />; }
 function Clearable(props: TextFieldClearableProps) { return <Input {...props} clearable />; }
 function Password(props: TextFieldPasswordProps) { return <Input {...props} password />; }
-function FieldButton({ label, variant = 'box', labelOption = 'appear', help, hasError = false, prefix, suffix,
+function FieldButton({ label, variant = 'box', labelOption = 'appear', labelHidden = false, help, hasError = false, prefix, suffix, required,
   right = <ChevronDown size={20} aria-hidden="true" />, value, placeholder, id: providedId, className, style,
   'aria-describedby': describedBy, 'aria-labelledby': labelledBy, 'aria-invalid': invalid, disabled, ...props }: TextFieldButtonProps) {
   const generatedId = useId();
   const id = providedId ?? generatedId;
   const hasHelp = help !== undefined && help !== null && help !== false && help !== '';
   return <div className={['bibbidi-text-field', className].filter(Boolean).join(' ')} style={style} data-variant={variant} data-error={hasError || undefined} data-disabled={disabled || undefined}>
-    <label id={`${id}-label`} htmlFor={id} className="bibbidi-text-field-label" data-hidden={labelOption === 'appear' && !value || undefined}>{label}</label>
+    <label id={`${id}-label`} htmlFor={id} className="bibbidi-text-field-label" data-hidden={labelHidden || (labelOption === 'appear' && !value) || undefined}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+    {required && <span id={`${id}-required`} className="bibbidi-text-field-sr-only">필수 항목입니다.</span>}
     <button {...props} id={id} type="button" disabled={disabled} className="bibbidi-text-field-control bibbidi-text-field-button"
-      aria-labelledby={labelledBy ?? `${id}-label ${id}-value`} aria-invalid={hasError || invalid || undefined}
-      aria-describedby={[describedBy, hasHelp ? `${id}-help` : undefined].filter(Boolean).join(' ') || undefined}>
+      aria-labelledby={labelledBy ?? `${id}-label ${id}-value`} aria-invalid={invalid}
+      aria-describedby={[required ? `${id}-required` : undefined, describedBy, hasHelp ? `${id}-help` : undefined].filter(Boolean).join(' ') || undefined}>
       {prefix && <span className="bibbidi-text-field-affix" aria-hidden="true">{prefix}</span>}
       <span id={`${id}-value`} className="bibbidi-text-field-value" data-placeholder={!value || undefined}>{value || placeholder || '선택해주세요'}</span>
       {suffix && <span className="bibbidi-text-field-affix" aria-hidden="true">{suffix}</span>}

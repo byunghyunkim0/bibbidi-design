@@ -6,6 +6,7 @@ import { Composition } from './Composition';
 import { Actions } from './Actions';
 import { Guidelines } from './Guidelines';
 import { Api } from './Api';
+import { ProductSupport } from './ProductSupport';
 import './text-field-doc.css';
 
 export default {
@@ -22,6 +23,9 @@ export default {
       { id: 'text-field-actions', title: '지우기 · 비밀번호 · 선택', eyebrow: 'ACTION', Content: Actions },
       { id: 'text-field-guidelines', title: '사용과 접근성', eyebrow: 'GUIDELINES', Content: Guidelines },
     ],
-    api: [{ id: 'text-field-api', title: '인터페이스', eyebrow: 'API REFERENCE', Content: Api }],
+    api: [
+      { id: 'text-field-api', title: '인터페이스', eyebrow: 'API REFERENCE', Content: Api },
+      { id: 'text-field-product-support', title: '제품 지원 범위', eyebrow: 'PRODUCT SUPPORT', Content: ProductSupport },
+    ],
   },
 } satisfies DocPage;

@@ -2,6 +2,7 @@ const props = [
   ['label', 'string', '필수', '필드 이름. 숨겨진 상태에서도 접근성 이름으로 연결돼요.'],
   ['variant', "'box' | 'line' | 'big' | 'hero'", "'box'", '입력 영역 형태와 타이포그래피'],
   ['labelOption', "'appear' | 'sustain'", "'appear'", '값이 있을 때만 라벨 표시 / 항상 표시'],
+  ['labelHidden', 'boolean', 'false', '값과 labelOption에 관계없이 시각적 라벨을 숨겨요. 접근성 이름은 유지해요.'],
   ['value / defaultValue', 'string', "— / ''", '제어 값 / 내부 상태의 초기값. 함께 사용하지 마세요.'],
   ['onChange', 'ChangeEventHandler<HTMLInputElement>', '—', '입력 변경 이벤트. event.target.value로 값을 읽어요.'],
   ['help', 'ReactNode', '—', '입력과 aria-describedby로 연결되는 도움말'],
@@ -59,13 +60,15 @@ function NameForm() {
       ['onVisibilityChange', '(visible: boolean) => void', '—', '표시 버튼으로 상태를 바꿀 때 호출해요. 초기값은 숨김이며 폼 초기화 시 다시 숨겨져요.'],
     ]} />
     <PropsTable title="TextFieldButtonProps" rows={[
-      ['공통 구성', 'label / variant / labelOption / help / hasError / prefix / suffix', 'TextField와 동일', '실제 button 요소를 사용하며 입력 전용 속성은 받지 않아요.'],
+      ['공통 구성', 'label / variant / labelOption / labelHidden / help / hasError / prefix / suffix', 'TextField와 동일', '실제 button 요소를 사용하며 입력 전용 속성은 받지 않아요.'],
+      ['required', 'boolean', 'false', '필수 표시와 접근성 설명. 버튼에 네이티브 필수 검증을 추가하지 않아요.'],
       ['value / placeholder', 'string', "— / '선택해주세요'", '표시할 선택값 / 비어 있을 때의 안내'],
       ['right', 'ReactNode', 'ChevronDown 아이콘', '장식용 요소. 중첩 버튼이나 링크를 넣지 마세요. null로 숨길 수 있어요.'],
       ['onClick / disabled / aria-*', '기본 button 속성', '—', '선택 창 열기, 비활성화와 접근성 속성'],
       ['className / style / id', '기본 HTML 속성', '—', '외부 스타일과 버튼 ID. ID 생략 시 자동 생성해요.'],
       ['ref', 'Ref<HTMLButtonElement>', '—', '실제 button 참조'],
     ]} />
+    <p className="text-field-doc-note">TextField.Button의 hasError는 오류 외형과 도움말에 적용돼요. 일반 입력과 달리 aria-invalid를 자동 적용하지 않으며, 선택값 검증과 제출 차단은 사용처에서 처리해요. 필수 안내·외부 aria-describedby·help는 함께 연결돼요.</p>
     <p className="text-field-doc-note">defaultValue로 사용하면 내부 상태가 폼 초기화 시 초기값으로 돌아가요. value로 제어하면 폼의 onReset에서 값을 직접 갱신하세요. 입력 중 제어/비제어 모드를 바꾸지 마세요. format, paddingTop, paddingBottom은 제공하지 않아요. 값 변환은 화면의 이벤트에서, 여백은 바깥 레이아웃에서 관리해요.</p>
   </div>;
 }

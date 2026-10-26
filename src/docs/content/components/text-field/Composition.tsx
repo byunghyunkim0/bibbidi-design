@@ -11,6 +11,10 @@ export function Composition() {
         <TextField label="값이 있을 때 보이는 라벨" labelOption="appear" placeholder="입력하면 라벨이 나타나요" />
       </div>
     </div>
+    <div><h3 className="text-field-doc-label">Hidden · 주변 문맥으로 이름을 보여주는 입력</h3>
+      <TextField label="할 일 제목" labelHidden variant="line" defaultValue="방문 일정 확인" />
+      <p className="text-field-doc-note">labelHidden은 값이 있어도 시각적 라벨을 숨겨요. 화면의 제목·정보 행 등에서 의미가 이미 보일 때 사용하고, label은 접근성 이름으로 계속 제공해요. labelOption보다 우선해요.</p>
+    </div>
     <div><h3 className="text-field-doc-label">Prefix / Suffix · 입력 단위</h3><div className="text-field-doc-grid">
       <TextField label="예산 (원)" labelOption="sustain" placeholder="0" prefix="₩" inputMode="numeric" />
       <TextField label="예상 하객 수 (명)" labelOption="sustain" placeholder="0" suffix="명" inputMode="numeric" />
