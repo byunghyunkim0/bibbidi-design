@@ -21,6 +21,8 @@ export function Api() {
           <tbody>{props.map(([name, type, defaultValue, description]) => <tr key={name}><th scope="row"><code>{name}</code></th><td><code>{type}</code></td><td><code>{defaultValue}</code></td><td>{description}</td></tr>)}</tbody>
         </table>
       </div>
+      <p><code>Button.Link</code>는 같은 size·color·variant·display를 사용하는 네이티브 a 요소예요. href, target, rel, onClick과 앵커 ref를 전달할 수 있고 라우팅은 호출부에서 연결해요. disabled·loading은 제공하지 않아요.</p>
+      <pre className="button-doc-code"><code>{`<Button.Link href="/checklist" size="large">체크리스트로 이동</Button.Link>`}</code></pre>
       <p className="button-doc-note">loading 중에는 disabled를 강제로 설정하지 않아요. aria-disabled="true"로 상태를 알리고 클릭과 기본 제출 동작을 막아요. disabled를 함께 지정하면 네이티브 비활성화도 적용돼요. aria-disabled만 지정해도 실행이 차단돼요.</p>
     </div>
   );

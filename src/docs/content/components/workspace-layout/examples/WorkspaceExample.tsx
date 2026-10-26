@@ -5,7 +5,8 @@ import { WorkspaceLayout } from '../../../../../components/workspace-layout';
 import { Button } from '../../../../../components/button';
 import { TextField } from '../../../../../components/text-field';
 import { BottomSheet } from '../../../../../components/bottom-sheet';
-import { Dialog } from '../../../../../components/dialog';
+import { Panel } from '../../../../../components/panel';
+import { PanelOverlay } from '../../../../../components/panel-overlay';
 import { ListRow } from '../../../../../components/list-row';
 
 const tasks = [
@@ -61,11 +62,11 @@ export function WorkspaceExample() {
             asideOpen={!!task}
             aside={({ asidePlacement, isMobile }) => {
               if (!task) return null;
-              if (asidePlacement === 'docked') return <aside className="workspace-example-panel" aria-label="선택 항목 상세">
-                <h2>{task.title}</h2>{details}<Button size="small" color="dark" variant="weak" onClick={close}>닫기</Button>
-              </aside>;
+              const panel = <Panel header={<Panel.Header title={task.title} />}
+                footer={<Button size="small" color="dark" variant="weak" onClick={close}>닫기</Button>}>{details}</Panel>;
+              if (asidePlacement === 'docked') return <aside className="workspace-example-panel" aria-label="선택 항목 상세">{panel}</aside>;
               if (isMobile) return <BottomSheet open onClose={close} header={<BottomSheet.Header>{task.title}</BottomSheet.Header>}>{details}</BottomSheet>;
-              return <Dialog open onClose={close} title={<Dialog.Title>{task.title}</Dialog.Title>} actions={<Button size="small" onClick={close}>닫기</Button>}>{details}</Dialog>;
+              return <PanelOverlay open onClose={close} aria-label={task.title} returnFocusRef={trigger}>{panel}</PanelOverlay>;
             }}>
             <section className="workspace-example-content" aria-label={screen === 'checklist' ? '할 일 목록' : '월간 달력'}>
               {screen === 'checklist' ? <>

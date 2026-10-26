@@ -11,6 +11,7 @@
     "test:layout": "node scripts/check-workspace-layout.mjs",
     "test:app-layout": "node scripts/check-app-layout.mjs",
     "test:time-picker": "node scripts/check-time-picker.mjs",
+    "test:panel": "node scripts/check-panel.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {

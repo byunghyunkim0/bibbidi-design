@@ -7,6 +7,8 @@ const common = [
   ['closeOnDimmerClick', 'boolean', 'true', '배경에서 누르고 떼었을 때 닫기 요청'],
   ['closeOnEscape', 'boolean', 'true', 'Escape로 닫기 요청. 브라우저 history에는 관여하지 않아요.'],
   ['portalContainer', 'HTMLElement | null', 'document.body', 'DOM 렌더링 위치. null도 body를 사용해요.'],
+  ['onEscape / onDimmerClick', '() => void', 'onClose', 'Escape·배경 닫기 정책을 각각 연결해요. 닫기 허용 속성이 우선해요.'],
+  ['returnFocusRef / fallbackFocusRef', 'RefObject<HTMLElement | null>', '열기 전 활성 요소 / 없음', '초점 복귀 대상과 사라지거나 비활성인 대상의 대체 컨트롤.'],
   ['initialFocusRef', 'RefObject<HTMLElement | null>', '첫 번째 활성 액션', '열릴 때 초점을 줄 내부 요소. 취소 슬롯을 먼저 탐색해요.'],
   ['onEntered / onExited', '() => void', '—', '열림 / 닫힘 애니메이션 완료. 전환 중 언마운트하면 호출하지 않아요.'],
   ['aria-labelledby / aria-describedby', 'string', '자동 연결', '제목 연결 재정의 / 추가 설명 ID. 설명 슬롯은 함께 연결해요.'],

@@ -4,6 +4,8 @@ import layout from './content/foundations/layout/document';
 import appLayout from './content/components/app-layout/document';
 import pageContainer from './content/components/page-container/document';
 import workspaceLayout from './content/components/workspace-layout/document';
+import panel from './content/components/panel/document';
+import panelOverlay from './content/components/panel-overlay/document';
 import button from './content/components/button/document';
 import iconButton from './content/components/icon-button/document';
 import textField from './content/components/text-field/document';
@@ -37,7 +39,7 @@ import type { DocGroup, DocPage } from './types';
 // Register a document once. This order drives navigation, search, and previous/next links.
 const documents: DocPage[] = [
   colors, typography, layout,
-  appLayout, pageContainer, workspaceLayout, button, iconButton, textField, textarea, checkbox, switchDoc,
+  appLayout, pageContainer, workspaceLayout, panel, panelOverlay, button, iconButton, textField, textarea, checkbox, switchDoc,
   badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, loader, result,
 ];
 

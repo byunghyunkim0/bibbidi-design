@@ -18,9 +18,8 @@
 .workspace-example-section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 20px 24px; }
 .workspace-example-section-heading h2 { margin: 0; font: var(--typography-t5-medium); }
 .workspace-example-section-heading > span { color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
-.workspace-example-panel { display: grid; gap: 20px; padding: 24px; }
-.workspace-example-panel h2 { margin: 0; overflow-wrap: anywhere; font: var(--typography-t4); }
-.workspace-example-panel > button { justify-self: start; }
+.workspace-example-panel { height: 440px; overflow: hidden; }
+.workspace-example-panel .bibbidi-panel { border-inline-start: 0; }
 .workspace-example-detail { display: grid; gap: 20px; }
 .workspace-example-detail p { margin: 0; color: var(--color-fg-neutral-muted); font: var(--typography-t7); }
 .workspace-example-calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 0 12px 16px; }
