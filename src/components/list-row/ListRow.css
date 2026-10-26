@@ -29,6 +29,7 @@
 .bibbidi-list-row-left, .bibbidi-list-row-right { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 35%; }
 .bibbidi-list-row-left[data-alignment='top'], .bibbidi-list-row-right[data-alignment='top'] { align-self: flex-start; }
 .bibbidi-list-row-contents { flex: 1 1 0; min-width: 0; }
+.bibbidi-list-row > dt, .bibbidi-list-row > dd { margin: 0; }
 .bibbidi-list-row-arrow { flex: 0 0 auto; color: var(--color-fg-neutral-muted); }
 button.bibbidi-list-row { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: background-color 140ms ease; }
 button.bibbidi-list-row:focus-visible { z-index: 1; outline: 2px solid var(--color-stroke-focus-ring); outline-offset: -2px; }

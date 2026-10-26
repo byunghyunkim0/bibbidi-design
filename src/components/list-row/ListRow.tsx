@@ -25,6 +25,22 @@ type ActionProps = Omit<ComponentPropsWithRef<'button'>, keyof RowOptions | 'chi
 type StaticProps = Omit<ComponentPropsWithRef<'div'>, keyof RowOptions | 'children' | 'onClick'> & { onClick?: never };
 export type ListRowProps = RowOptions & (ActionProps | StaticProps);
 
+export type ListRowDescriptionProps = Omit<ComponentPropsWithRef<'div'>, 'children' | 'onClick' | 'role'> &
+  Pick<RowOptions, 'border' | 'verticalPadding' | 'horizontalPadding'> & {
+    term: ReactNode;
+    description: ReactNode;
+  };
+
+/** Render directly inside a dl to preserve native term/description pairs. */
+function ListRowDescription({ term, description, border = 'indented',
+  verticalPadding = 'medium', horizontalPadding = 'medium', className, ...props }: ListRowDescriptionProps) {
+  return <div {...props} className={['bibbidi-list-row', className].filter(Boolean).join(' ')}
+    data-border={border} data-vertical-padding={verticalPadding} data-horizontal-padding={horizontalPadding}>
+    <dt className="bibbidi-list-row-left">{term}</dt>
+    <dd className="bibbidi-list-row-contents">{description}</dd>
+  </div>;
+}
+
 function ListRowRoot({
   left, contents, right, leftAlignment = 'center', rightAlignment = 'center',
   border = 'indented', verticalPadding = 'medium', horizontalPadding = 'medium',
@@ -96,4 +112,4 @@ function ListRowLoader({ type = 'square', verticalPadding = 'medium', horizontal
   </div>;
 }
 
-export const ListRow = Object.assign(ListRowRoot, { Texts: ListRowTexts, Asset: ListRowAsset, Loader: ListRowLoader });
+export const ListRow = Object.assign(ListRowRoot, { Description: ListRowDescription, Texts: ListRowTexts, Asset: ListRowAsset, Loader: ListRowLoader });

@@ -15,6 +15,11 @@ const tables = [
     ['aria-disabled', 'boolean | "true" | "false"', '—', '행 버튼의 탭 순서를 유지하며 실행을 차단'],
     ['ref', 'Ref<HTMLButtonElement> | Ref<HTMLDivElement>', '—', 'onClick 유무에 맞는 루트 DOM 참조. 시각 효과 메서드는 없어요.'],
   ] },
+  { title: 'ListRowDescriptionProps', rows: [
+    ['term / description (필수)', 'ReactNode', '—', '이름(dt)과 값(dd). dl의 직접 자식으로 사용해요.'],
+    ['border / verticalPadding / horizontalPadding', 'ListRow의 동일 속성과 같은 타입', 'indented / medium / medium', '일반 행과 같은 여백과 구분선'],
+    ['className / style / ref', '기본 div 속성', '—', '행의 루트 div에 적용해요. onClick·role·children은 지원하지 않아요.'],
+  ] },
   { title: 'ListRowTextsProps', rows: [
     ['top (필수)', 'ReactNode', '—', '주요 텍스트. t6-medium'],
     ['middle / bottom', 'ReactNode', '—', '보충 정보. 전달한 영역만 렌더링하며 t7 사용'],
@@ -34,9 +39,9 @@ const tables = [
 
 export function Api() {
   return <div className="list-row-doc list-row-doc-stack">
-    <p className="list-row-doc-intro">Bibbidi에서 제공하는 인터페이스예요. ListRow는 onClick 유무에 따라 button 또는 div의 표준 속성을 지원해요. children 대신 contents를 사용하며, 행 버튼의 type은 button으로 고정돼요. Texts·Asset은 span, Loader는 div 속성을 지원해요. className·style·ref는 각 컴포넌트의 루트에 적용돼요.</p>
+    <p className="list-row-doc-intro">Bibbidi에서 제공하는 인터페이스예요. ListRow는 onClick 유무에 따라 button 또는 div의 표준 속성을 지원해요. children 대신 contents를 사용하며, 행 버튼의 type은 button으로 고정돼요. Description은 dl 안의 이름·값 쌍, Texts·Asset은 span, Loader는 div로 구성돼요. className·style·ref는 각 컴포넌트의 루트에 적용돼요.</p>
     <pre className="list-row-doc-code"><code>{`import { ListRow } from './components/list-row';
-import type { ListRowProps, ListRowTextsProps, ListRowAssetProps,
+import type { ListRowProps, ListRowDescriptionProps, ListRowTextsProps, ListRowAssetProps,
   ListRowLoaderProps, ListRowVerticalPadding,
   ListRowHorizontalPadding } from './components/list-row';
 

@@ -34,3 +34,4 @@
   .list-row-doc-controls { gap: 16px; }
   .list-row-doc-anatomy { padding: 12px; gap: 6px; }
 }
+.list-row-doc-description { width: 100%; margin: 0; }

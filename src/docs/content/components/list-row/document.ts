@@ -1,6 +1,7 @@
 import type { DocPage } from '../../../types';
 import { Playground } from './Playground';
 import { Composition } from './Composition';
+import { Description } from './Description';
 import { Assets } from './Assets';
 import { Texts } from './Texts';
 import { Appearance } from './Appearance';
@@ -18,6 +19,7 @@ export default {
     overview: [
       { id: 'list-row-preview', title: '미리보기', eyebrow: 'PLAYGROUND', Content: Playground },
       { id: 'list-row-composition', title: '영역 구성', eyebrow: 'COMPOSITION', Content: Composition },
+      { id: 'list-row-description', title: '이름과 값', eyebrow: 'DESCRIPTION', Content: Description },
       { id: 'list-row-assets', title: '에셋의 형태와 크기', eyebrow: 'ASSETS', Content: Assets },
       { id: 'list-row-texts', title: '텍스트와 정보 위계', eyebrow: 'TEXTS', Content: Texts },
       { id: 'list-row-appearance', title: '여백과 구분선', eyebrow: 'APPEARANCE', Content: Appearance },
