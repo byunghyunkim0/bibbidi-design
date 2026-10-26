@@ -120,6 +120,8 @@ export default {
 
 ## 실제 UI 컴포넌트와 스타일
 
+새 컴포넌트나 공개 API를 추가하기 전에 [Composition의 추상화·조합 기준](../src/docs/content/foundations/composition/document.ts)을 확인합니다. 함께 바뀌어야 하는 토큰·외형·기본 동작은 공용으로 관리하고, 업무 데이터·정책·화면별 배치는 사용처에 둡니다. 독립적인 사용처에서 같은 규격과 변경 요구가 확인되면 공용화를 검토합니다. 키보드·포커스·접근성 같은 기본 동작은 첫 사용부터 공유할 수 있습니다. 완성된 컴포넌트는 공개 API로 구체화하고, Primitive는 사용처에서 토큰과 화면 전용 스타일로 조합합니다.
+
 실제 Button은 `src/components/button/Button.tsx`에 구현하고, 문서의 예제에서 import해 사용합니다. 제품용 컴포넌트가 `src/docs/`를 import하는 방향은 허용하지 않습니다. 반대로 문서는 제품용 컴포넌트를 사용할 수 있습니다.
 
 문서 미리보기 프레임은 `src/docs/components/Preview.tsx`를 재사용합니다. 프레임의 `children`에 실제 컴포넌트나 예제를 넣고, `title`, `caption`, `status`로 표기를 조절합니다. 프레임 자체는 버튼 등의 컴포넌트 구현을 포함하지 않습니다.
