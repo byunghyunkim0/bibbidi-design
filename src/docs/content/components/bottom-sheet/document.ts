@@ -2,6 +2,7 @@ import type { DocPage } from '../../../types';
 import { Playground } from './Playground';
 import { Usage } from './Usage';
 import { Guidelines } from './Guidelines';
+import { Behavior } from './Behavior';
 import { Api } from './Api';
 import './bottom-sheet-doc.css';
 
@@ -14,6 +15,7 @@ export default {
     overview: [
       { id: 'bottom-sheet-preview', title: '미리보기', eyebrow: 'PLAYGROUND', Content: Playground },
       { id: 'bottom-sheet-usage', title: '사용법', eyebrow: 'USAGE', Content: Usage },
+      { id: 'bottom-sheet-behavior', title: '드래그와 키보드', eyebrow: 'BEHAVIOR', Content: Behavior },
       { id: 'bottom-sheet-guidelines', title: '사용과 접근성', eyebrow: 'GUIDELINES', Content: Guidelines },
     ],
     api: [{ id: 'bottom-sheet-api', title: '인터페이스', eyebrow: 'API REFERENCE', Content: Api }],

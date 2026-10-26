@@ -1,8 +1,10 @@
-import { useId, useLayoutEffect, useRef } from 'react';
-import type { ComponentPropsWithoutRef, ReactNode } from 'react';
-import { X } from 'lucide-react';
-import { Button } from '../button';
-import type { ButtonProps } from '../button';
+import { useId, useRef } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties, ReactNode } from 'react';
+import { Button, type ButtonProps } from '../button';
+import { Checkbox } from '../checkbox';
+import { containTabFocus } from '../../shared/focus/containTabFocus';
+import { useBottomSheetLifecycle } from './useBottomSheetLifecycle';
+import { useBottomSheetDrag } from './useBottomSheetDrag';
 import './BottomSheet.css';
 
 export type BottomSheetProps = Omit<ComponentPropsWithoutRef<'dialog'>, 'open' | 'onClose' | 'onCancel' | 'children'> & {
@@ -12,95 +14,73 @@ export type BottomSheetProps = Omit<ComponentPropsWithoutRef<'dialog'>, 'open' |
   headerDescription?: ReactNode;
   cta?: ReactNode;
   children?: ReactNode;
+  closeOnDimmerClick?: boolean;
+  /** Compatibility alias; closeOnDimmerClick takes precedence. */
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
+  draggable?: boolean;
+  disableChildrenDragging?: boolean;
+  hasTextField?: boolean;
+  maxHeight?: number;
+  animation?: boolean;
+  onEntered?: () => void;
+  onExited?: () => void;
 };
 
-let locks = 0;
-let previousOverflow = '';
-function lockScroll() {
-  if (locks++ === 0) {
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-  }
-  return () => { if (--locks === 0) document.body.style.overflow = previousOverflow; };
-}
-
 function Root({ open, onClose, header, headerDescription, cta, children,
-  closeOnBackdrop = true, closeOnEscape = true, className,
-  'aria-label': ariaLabel, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy,
-  onPointerDown, onPointerUp, ...props }: BottomSheetProps) {
-  const ref = useRef<HTMLDialogElement>(null);
+  closeOnDimmerClick, closeOnBackdrop = true, closeOnEscape = true,
+  draggable = true, disableChildrenDragging = false, hasTextField = false, maxHeight, animation = true, onEntered, onExited,
+  className, style, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy,
+  onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onKeyDown, ...props }: BottomSheetProps) {
+  const { dialogRef, panelRef, titleId, descriptionId } = useBottomSheetLifecycle({open, hasTextField, onEntered, onExited});
+  const drag = useBottomSheetDrag({ panelRef, enabled: open && draggable, disableChildrenDragging, onDismiss: onClose });
   const backdropPress = useRef(false);
-  const release = useRef<(() => void) | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const titleId = useId();
-  const descriptionId = useId();
-  // Keep the modal and its focus/scroll lock alive until the exit finishes.
-  useLayoutEffect(() => () => {
-    release.current?.();
-    release.current = null;
-  }, []);
-  useLayoutEffect(() => {
-    const dialog = ref.current!;
-    let cancelled = false;
-    if (open) {
-      if (!dialog.open) {
-        const previous = document.activeElement;
-        // Focus the dialog's controls at their resting position before animating.
-        delete dialog.dataset.state;
-        dialog.showModal();
-        const unlock = lockScroll();
-        release.current = () => {
-          dialog.close();
-          unlock();
-          if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
-        };
-      }
-      dialog.dataset.state = 'open';
-    } else if (dialog.open) {
-      dialog.dataset.state = 'closing';
-      const animations = panelRef.current!.getAnimations();
-      Promise.allSettled(animations.map((animation) => animation.finished)).then(() => {
-        if (cancelled) return;
-        release.current?.();
-        release.current = null;
-      });
-    }
-    return () => { cancelled = true; };
-  }, [open]);
-
-  return (
-    <dialog {...props} ref={ref} className={['bibbidi-bottom-sheet', className].filter(Boolean).join(' ')}
-      aria-modal="true" aria-label={ariaLabel ?? (!header && !labelledBy ? '상세 내용' : undefined)}
-      aria-labelledby={labelledBy ?? (header ? titleId : undefined)}
-      aria-describedby={describedBy ?? (headerDescription ? descriptionId : undefined)}
-      onCancel={(event) => { event.preventDefault(); if (closeOnEscape) onClose(); }}
-      onPointerDown={(event) => {
-        onPointerDown?.(event);
-        backdropPress.current = !event.defaultPrevented && event.target === event.currentTarget;
-      }}
-      onPointerUp={(event) => {
-        onPointerUp?.(event);
-        if (!event.defaultPrevented && backdropPress.current && event.target === event.currentTarget && closeOnBackdrop) onClose();
-        backdropPress.current = false;
-      }}>
-      <div ref={panelRef} className="bibbidi-bottom-sheet-panel">
-        <div className="bibbidi-bottom-sheet-top">
-          <div className="bibbidi-bottom-sheet-heading">
-            {header && <div id={titleId}>{header}</div>}
-            {headerDescription && <div id={descriptionId}>{headerDescription}</div>}
-          </div>
-          <button type="button" className="bibbidi-bottom-sheet-close" aria-label="닫기" onClick={onClose}><X size={22} aria-hidden="true" /></button>
+  const dismissOnDimmer = closeOnDimmerClick ?? closeOnBackdrop;
+  return <dialog tabIndex={-1} {...props} ref={dialogRef}
+    className={['bibbidi-bottom-sheet', className].filter(Boolean).join(' ')}
+    data-animation={animation || undefined} data-dragging={drag.offset > 0 || undefined}
+    style={{...style, '--bottom-sheet-drag-offset': `${drag.offset}px`,
+      '--bottom-sheet-max-height': maxHeight !== undefined && Number.isFinite(maxHeight) ? `${Math.max(0,maxHeight)}px` : undefined} as CSSProperties}
+    aria-modal="true" aria-label={ariaLabel ?? (!header && !labelledBy ? '상세 내용' : undefined)}
+    aria-labelledby={labelledBy ?? (header ? titleId : undefined)}
+    aria-describedby={describedBy ?? (headerDescription ? descriptionId : undefined)}
+    onKeyDown={(event) => {
+      onKeyDown?.(event);
+      if (event.defaultPrevented || event.nativeEvent.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault(); event.stopPropagation(); if (closeOnEscape && open) onClose();
+      } else if (event.key === 'Tab') { containTabFocus(event, event.currentTarget); event.stopPropagation(); }
+    }}
+    onCancel={(event) => { event.preventDefault(); event.stopPropagation(); if (closeOnEscape && open) onClose(); }}
+    onPointerDown={(event) => {
+      onPointerDown?.(event);
+      drag.onPointerDown(event);
+      backdropPress.current = !event.defaultPrevented && event.target === event.currentTarget;
+    }}
+    onPointerMove={(event) => { onPointerMove?.(event); drag.onPointerMove(event); }}
+    onPointerCancel={(event) => { onPointerCancel?.(event); drag.onPointerCancel(event); backdropPress.current = false; }}
+    onPointerUp={(event) => {
+      onPointerUp?.(event);
+      drag.onPointerUp(event);
+      if (!event.defaultPrevented && backdropPress.current && event.target === event.currentTarget && dismissOnDimmer && open) onClose();
+      backdropPress.current = false;
+    }}>
+    <div ref={panelRef} className="bibbidi-bottom-sheet-panel">
+      {draggable && <button type="button" className="bibbidi-bottom-sheet-handle" aria-label="아래로 밀어 닫기" disabled={!open}
+        onClick={(event) => { if (event.detail === 0) onClose(); }}><span aria-hidden="true" /></button>}
+      <div className="bibbidi-bottom-sheet-top">
+        <div className="bibbidi-bottom-sheet-heading">
+          {header && <div id={titleId}>{header}</div>}
+          {headerDescription && <div id={descriptionId}>{headerDescription}</div>}
         </div>
-        <div className="bibbidi-bottom-sheet-body">{children}</div>
-        {cta && <div className="bibbidi-bottom-sheet-footer">{cta}</div>}
       </div>
-    </dialog>
-  );
+      <div className="bibbidi-bottom-sheet-body">{children}</div>
+      {cta && <div className="bibbidi-bottom-sheet-footer">{cta}</div>}
+    </div>
+  </dialog>;
 }
-function Header({ className, ...props }: ComponentPropsWithoutRef<'h2'>) {
-  return <h2 {...props} className={['bibbidi-bottom-sheet-title', className].filter(Boolean).join(' ')} />;
+function Header({ className, children, ...props }: ComponentPropsWithoutRef<'h2'>) {
+  return <h2 {...props} className={['bibbidi-bottom-sheet-title', className].filter(Boolean).join(' ')}>{children}</h2>;
 }
 function HeaderDescription({ className, ...props }: ComponentPropsWithoutRef<'p'>) {
   return <p {...props} className={['bibbidi-bottom-sheet-description', className].filter(Boolean).join(' ')} />;
@@ -120,7 +100,7 @@ function Select({ value, onChange, options, 'aria-label': label }: BottomSheetSe
   const name = useId();
   return <div className="bibbidi-bottom-sheet-select" role="group" aria-label={label}>
     {options.map((option) => <label key={option.value} className="bibbidi-bottom-sheet-option" data-disabled={option.disabled || undefined}>
-      <span>{option.name}</span><input type="radio" name={name} value={option.value} checked={value === option.value}
+      <span>{option.name}</span><Checkbox inputType="radio" size={20} name={name} value={option.value} checked={value === option.value}
         disabled={option.disabled} onChange={() => onChange(option.value)} />
     </label>)}
   </div>;
