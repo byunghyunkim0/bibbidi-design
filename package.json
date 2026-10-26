@@ -13,6 +13,7 @@
     "test:time-picker": "node scripts/check-time-picker.mjs",
     "test:panel": "node scripts/check-panel.mjs",
     "test:accordion": "node scripts/check-accordion.mjs",
+    "test:component-contracts": "node scripts/check-component-contracts.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
