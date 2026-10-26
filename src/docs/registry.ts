@@ -29,6 +29,7 @@ import toast from './content/components/toast/document';
 import tooltip from './content/components/tooltip/document';
 import stepper from './content/components/stepper/document';
 import progressBar from './content/components/progress-bar/document';
+import loader from './content/components/loader/document';
 import result from './content/components/result/document';
 import accordion from './content/components/accordion/document';
 import type { DocGroup, DocPage } from './types';
@@ -37,7 +38,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography, layout,
   appLayout, pageContainer, workspaceLayout, button, iconButton, textField, textarea, checkbox, switchDoc,
-  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, result,
+  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, loader, result,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [
