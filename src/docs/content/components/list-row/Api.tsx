@@ -5,7 +5,7 @@ const tables = [
     ['leftAlignment / rightAlignment', "'top' | 'center'", 'center', '각 영역의 수직 정렬'],
     ['border', "'indented' | 'none'", 'indented', '행 위의 들여쓴 구분선. 첫 행은 none 권장'],
     ['verticalPadding', "'small' | 'medium' | 'large' | 'xlarge'", 'medium', '한쪽 기준 상하 여백: 8 / 12 / 16 / 24px'],
-    ['horizontalPadding', "'small' | 'medium'", 'medium', '한쪽 기준 좌우 여백: 20 / 24px'],
+    ['horizontalPadding', "'none' | 'small' | 'medium'", 'medium', '한쪽 기준 좌우 여백: 0 / 20 / 24px. 부모가 여백을 제공하면 none'],
     ['withArrow', 'boolean', 'false', '오른쪽 끝의 장식용 화살표'],
     ['onClick', 'MouseEventHandler<HTMLButtonElement>', '—', '지정하면 type="button"으로 렌더링. 생략하면 div'],
     ['withTouchEffect', 'boolean', 'true', '행 버튼의 호버·누름 배경. 정적 행에는 적용하지 않아요.'],

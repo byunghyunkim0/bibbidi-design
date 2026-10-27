@@ -1,6 +1,7 @@
 export function Guidelines() {
   return <div className="list-row-doc">
     <ul className="list-row-doc-guidelines">
+      <li><strong>섹션 제목과 항목의 역할을 나눠요.</strong><p>목록이나 정보 그룹의 제목과 우측 액션은 <a href="#/list-header">ListHeader</a>로 구성해요. 헤더와 행의 좌우 여백을 맞추고, Panel·BottomSheet가 본문 여백을 제공하면 둘 다 horizontalPadding="none"을 지정해요. 이름·값 쌍은 ListRow.Description을 사용해요.</p></li>
       <li><strong>한 행에는 하나의 주요 목적을 담아요.</strong><p>설정, 일정, 예약 목록처럼 항목 이름과 보충 정보를 빠르게 훑을 때 사용해요. 여러 열의 값을 비교해야 하는 표와는 구분해요.</p></li>
       <li><strong>실행 영역과 컨트롤을 명확하게 나눠요.</strong><p>상세 정보를 여는 행은 onClick과 withArrow를 함께 사용해요. Switch나 IconButton이 있는 행은 onClick 없이 구성해 버튼 안에 다른 버튼이나 입력 요소가 들어가지 않게 해요.</p></li>
       <li><strong>보이는 텍스트로 이름을 전달해요.</strong><p>행 버튼은 내부 텍스트를 접근 가능한 이름으로 사용해요. 장식용 에셋은 aria-hidden="true", 이미지는 alt=""로 지정하세요. 고유한 정보를 담은 이미지는 대체 텍스트를 제공해요. 독립적인 컨트롤에는 aria-label이나 aria-labelledby를 연결해요.</p></li>

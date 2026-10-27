@@ -20,6 +20,8 @@ import segmentedControl from './content/components/segmented-control/document';
 import scrollFog from './content/components/scroll-fog/document';
 import gridList from './content/components/grid-list/document';
 import listRow from './content/components/list-row/document';
+import listHeader from './content/components/list-header/document';
+import listFooter from './content/components/list-footer/document';
 import select from './content/components/select/document';
 import menu from './content/components/menu/document';
 import popover from './content/components/popover/document';
@@ -42,7 +44,7 @@ import type { DocGroup, DocPage } from './types';
 const documents: DocPage[] = [
   colors, typography, layout, composition,
   appLayout, pageContainer, pageHeader, workspaceLayout, panel, panelOverlay, button, iconButton, textField, textarea, checkbox, switchDoc,
-  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listRow, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, loader, result,
+  badge, tabs, segmentedControl, accordion, scrollFog, gridList, listHeader, listRow, listFooter, select, menu, popover, topNavigation, selectBox, datePicker, timePicker, dialog, bottomSheet, toast, tooltip, stepper, progressBar, loader, result,
 ];
 
 const categories: Omit<DocGroup, 'pages'>[] = [

@@ -24,6 +24,7 @@
 .bibbidi-list-row[data-vertical-padding='small'] { --list-row-padding-y: 8px; }
 .bibbidi-list-row[data-vertical-padding='large'] { --list-row-padding-y: 16px; }
 .bibbidi-list-row[data-vertical-padding='xlarge'] { --list-row-padding-y: 24px; }
+.bibbidi-list-row[data-horizontal-padding='none'] { --list-row-padding-x: 0px; }
 .bibbidi-list-row[data-horizontal-padding='small'] { --list-row-padding-x: 20px; }
 .bibbidi-list-row[data-border='indented']::before { content: ''; position: absolute; inset: 0 var(--list-row-padding-x) auto; height: 1px; background: var(--color-stroke-neutral-weak); }
 .bibbidi-list-row-left, .bibbidi-list-row-right { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 35%; }
